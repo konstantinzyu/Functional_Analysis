@@ -1,0 +1,428 @@
+% \documentclass[12pt]{article}
+\documentclass[12pt]{amsart}
+
+\pagestyle{plain}
+\usepackage[margin=2cm]{geometry} 
+
+\usepackage{amsmath,amssymb,amsfonts,enumerate,latexsym,amsthm,textcomp,wasysym}
+\usepackage{hyperref}
+\usepackage{subfiles}
+%\usepackage{tocloft}
+
+%\usepackage{indentfirst}
+\usepackage{cancel}
+\usepackage{graphicx}
+% \graphicspath{{pictures/}}
+% \DeclareGraphicsExtensions{.pdf,.png,.jpg}
+%\usepackage{russian}
+
+% Colors
+\usepackage[dvipsnames]{xcolor}
+\definecolor{linkcolor}{HTML}{0000FF} % цвет ссылок
+\definecolor{urlcolor}{HTML}{0000FF} % цвет гиперссылок
+\definecolor{citecolor}{HTML}{0000FF} % цвет ссылки на статью
+\hypersetup{pdfstartview=FitH, linkcolor=linkcolor, urlcolor=urlcolor, citecolor=citecolor, colorlinks=true}
+% Пробелы, отступы и выделения
+\definecolor{todocolor}{HTML}{FF4500} % цвет todo
+\definecolor{defcolor}{HTML}{EE5D0F} % цвет определений
+\newcommand{\TODO}[1]{\textcolor{todocolor}{НУЖНО #1}}
+\renewcommand\labelenumi{\rm (\arabic{enumi})}
+\renewcommand\theenumi{\rm (\arabic{enumi})}
+\definecolor{completed}{HTML}{32CD32}
+\definecolor{inprocessing}{HTML}{D19A0F}
+
+% Pictures and diagrams
+\usepackage[matrix, arrow, curve]{xy} 
+\usepackage{tikz-cd}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage{makecell}
+
+\tikzset{
+	symbol/.style={
+		draw=none,
+		every to/.append style={
+			edge node={node [sloped, allow upside down, auto=false]{$#1$}}}
+	}
+}
+
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{verbatim}
+\makeatletter
+\def\@settitle{\begin{center}%
+		\baselineskip14\p@\relax
+		\bfseries
+		\large \@title
+	\end{center}%
+}
+\makeatother
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % commands for making comments
+%\usepackage[dvipsnames]{xcolor}
+\newcommand{\YP}[1]{\footnote{\textcolor{red}{YP: #1}}}
+\newcommand{\yp}[1]{\leavevmode{\color{red}{#1}}}
+% {\textcolor{orange}{#1}} 
+\usepackage[normalem]{ulem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \textheight=270mm
+% \textwidth=190mm
+% \voffset=-40mm
+% \hoffset=-35mm
+% \pagestyle{empty}
+% 
+% \\SLoppy
+
+\emergencystretch=5pt
+
+\setcounter{tocdepth}{4}
+\setcounter{secnumdepth}{4}
+
+% Theorems
+
+\newtheorem{theorem}{Теорема}
+\newtheorem*{definition}{Определение}
+\newtheorem{proposition}[theorem]{Предложение}
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{corollary}[theorem]{Следствие}
+\newtheorem*{remark*}{Замечание}
+
+
+\theoremstyle{definition}
+
+% Environments
+
+\newenvironment{problem}[2][Problem name]{\indent \textcolor{#2}{\textbf{#1}} \indent}{\indent}
+\newenvironment{squarestatement}[1][Statement]{\indent \textbf{[#1]} \indent}
+{$ \hfill \lhd $ \indent}
+
+% New Commands
+
+% Set definition
+\newcommand{\defineset}[2]{\left\{
+	\left.
+	#1 \
+	\right\vert
+	#2
+	\right\}}
+
+\newcommand{\Alt}{\mathfrak{A}}
+\newcommand{\Sym}{\mathfrak{S}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\Q}{\mathrm{Q}}
+\newcommand{\rC}{\mathrm{C}}
+\newcommand{\T}{\mathrm{T}}
+\newcommand{\rO}{\mathrm{O}}
+\newcommand{\I}{\mathrm{I}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\EE}{\mathbb{E}}
+
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calP}{\mathcal{P}}
+
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\characteristic}{\operatorname{char}}
+\newcommand{\kk}{\Bbbk}
+\newcommand{\Gal}{\mathrm{Gal}}
+
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\projective}[1]{\mathrm{P^1}(#1)}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Image}{\mathrm{Im} \,}
+\newcommand{\Aut}[1]{\mathrm{Aut}\left(#1\right)}
+\newcommand{\pr}[1]{\mathrm{pr}_{#1}}
+\newcommand{\Rad}[1]{\mathrm{Rad}\left(#1\right)}
+\newcommand{\Ann}[1]{\mathrm{Ann}\left(#1\right)}
+\newcommand{\op}[1]{#1^{\mathrm{op}}}
+\newcommand{\End}[2]{\mathrm{End}_{#2}\left(#1\right)}
+\newcommand{\Ab}{\mathrm{Ab}}
+
+\newcommand{\pp}{\mathfrak{p}}
+\newcommand{\qq}{\mathfrak{q}}
+
+
+
+% Кусочное определение функции
+\newcommand{\definefuntwo}[4]{
+	\begin{cases}
+		#1, & #2; \\
+		#3, & #4.
+	\end{cases}
+}
+
+\newcommand{\definefunthree}[6]{
+	\begin{cases}
+		#1, & #2; \\
+		#3, & #4; \\
+		#5, & #6.
+	\end{cases}
+}
+
+\newcommand{\definefunfour}[8]{
+	\begin{cases}
+		#1, & #2; \\
+		#3, & #4; \\
+		#5, & #6; \\
+		#7, & #8.
+	\end{cases}
+}
+
+\newcommand{\prob}{\operatorname{P}}
+\newcommand{\events}{\mathfrak{F}}
+\newcommand{\expect}{\operatorname{E}}
+\newcommand{\disp}{\operatorname{D}}
+\newcommand{\cov}{\operatorname{Cov}}
+
+\newcommand{\params}{\Theta}
+
+\title{Решения задач по функциональному анализу}
+\author{Константин Зюбин}
+
+%\pagenumbering{arabic}
+
+\begin{document}
+	
+	\maketitle
+	
+	\tableofcontents
+	
+	\begin{problem}[Задача 2.36]{inprocessing}
+		
+		Подмножество $ K $ в нормированном пространстве $ X $ называется {\color{blue} конусом}, 
+		если оно замкнуто относительно сложения и умножения на положительные константы.
+		
+		Приведём пример конуса $ K \subset X $ такого, что $ \overline{Lin(K)} = X $,
+		но $ K $ имеет пустую внутренность.
+		
+		Рассмотрим множество $ K $ всех почти всюду неотрицательных функций из $ L_1[0, 1] $
+		--- пространства всех интегрируемых функций на отрезке $ [0, 1] $.
+		Пусть $ f \in L_1[0, 1] $. Тогда функцию $ f $ можно представить в виде разности
+		почти всюду неотрицательных функций $ f_{+} $ и $ f_{-} $ таких, 
+		что $ f_{+}(x) = f(x) \cdot I_{f(x) \geqslant 0}(x) $
+		и $ f_{-}(x) = -f(x) \cdot I_{f(x) \leqslant 0}(x) $.
+		По построению $ f = f_{+} - f_{-} $ (почти всюду), поэтому $ f \in Lin(K) $.
+		Таким образом, $ Lin(K) = X $.
+		Далее, имеем сходимость предела (например, как по теореме Беппо-Леви для функций $ f(x)I_{[\varepsilon, 1]}(x) $) 
+		$$ \lim_{\delta \to 0} \int\limits_{[\delta, 1]} |f|d\mu
+		= \int\limits_{[0, 1]} |f|d\mu. $$
+		Фиксируем $ \varepsilon > 0 $ и выберем такое $ \delta < \varepsilon $, 
+		что $ \int\limits_{[0, \varepsilon]} |f|d\mu < \varepsilon $.
+		Рассмотрим функцию $ g $, которая совпадает с $ f $ на отрезке $ [\delta, 1] $,
+		а на $ [0, \delta) $ равна $ -1 $.
+		Тогда 
+		$$ \int\limits_{[0, 1]} |f - g|d\mu = \int\limits_{[0, \delta]} |f - g|d\mu
+		\leqslant \int\limits_{[0, \delta]} |f|d\mu + \int\limits_{[0, \delta]} |g|d\mu
+		< \varepsilon + \delta = 2\varepsilon. $$
+		Следовательно, во всякой шаре с центром в точке из $ K $ найдётся точка лежащая вне $ K $.
+		Поэтому внутренность $ K $ пуста.
+		
+		Пусть $ X $ конечномерно. Тогда всякое подпространство $ X $ замкнуто. Поэтому $ Lin(K) = \overline{Lin(K)} = X $.
+		Если $ Lin(K) = X $, то $ K $ содержится некоторый базис $ e_1, \ldots, e_n \in K $ пространства $ X $.
+		Всякая норма в на конечномерном пространстве всякая норма эквивалентна норме $ ||\cdot ||_1 $, 
+		заданной как $ ||\sum\limits_{i = 1}^{n} x_ie_i|| = \sum\limits_{i = 1}^{n} |x_i| $.
+		Тогда открытый шар радиуса $ \tfrac{1}{2} $ с центром в точке $ e_1 + \ldots + e_n $ 
+		содержится в $ K $. Следовательно, внутренность $ K $ непуста.
+		
+	\end{problem}
+	
+	\begin{problem}[Задача 3.33]{inprocessing}
+		
+		Пусть $ H $ --- гильбертово пространство. Подмножество $ M \subset H $ называется {\color{blue} чебышёвским},
+		если для всякой точки $ x \in H $ существует единственная точка на которой достигается максимум
+		функционала расстояния $ dist(x, M) = \inf\limits_{y \in M} ||x - y|| $. 
+		
+		Докажем, что всякое замкнутое выпуклое подмножество в гильбертовом пространстве является чебышёвским.
+		Пусть $ M $ замкнуто и выпукло (то есть для любых $ y, z \in M $ и $ 0 < a < 1 $ точка $ ay + (1 - a)z $ лежит в $ M $).
+		Докажем, что для любого $ x $ существует хотя бы одна точка $ y \in M $ такая, что $ dist(M, x) = ||x-y|| $.
+		Положим $ d = dist(M, x) $. Пусть $ y_n $ --- последовательность элементов $ M $ таких,
+		что $ d \leqslant ||x - y_n|| < d + \tfrac{1}{n} $. Докажем, что она фундаментальна.
+		Из равенства параллелограмма для векторов $ x - y_n $ и $ x - y_m $ имеем
+		$$ 0 \leqslant ||y_n - y_m||^2 = ||(x - y_n) - (x - y_m)||^2 = 
+		2||x - y_n||^2 + 2||x - y_m||^2 - 4||x - \tfrac{y_n + y_m}{2}||^2
+		\leqslant 2(d  + \tfrac{1}{n})^2 + 2(d + \tfrac{1}{m})^2 - 4d^2, $$
+		где последнее неравенство верно, так как $ \tfrac{y_n + y_m}{2} \in M $.
+		Тогда $ 2(d  + \tfrac{1}{n})^2 + 2(d + \tfrac{1}{m})^2 - 4d^2
+		= \tfrac{4d}{n} + \tfrac{4d}{m} + \tfrac{1}{n^2} + \tfrac{1}{m^2} < \varepsilon $
+		при всех $ n, m > N $ для подходящего $ N $.
+		Поскольку пространство полно, то последовательность $ y_n $ имеет в нём предел $ y $,
+		а так как $ M $ замкнуто, то $ y \in M $.
+		Тогда $ ||x - y|| = \lim\limits_{n \to +\infty} ||x - y_n|| = d $.
+		
+		Предположим, что нашлись две точки $ y $ и $ z $ из $ M $ такие, что $ ||x - y|| = ||x - z|| = d $.
+		Из равенства параллелограмма имеем
+		$$ 0 \leqslant ||y - z||^2 = 2||x - y||^2 + 2||x - z||^2 - 4||x - \tfrac{y + z}{2}||^2
+		\leqslant 2d^2 + 2d^2 - 4d^2 = 0, $$
+		поскольку $ \tfrac{y + z}{2} \in M $ по выпуклости $ M $.
+	\end{problem}
+	
+	\begin{problem}[Задача 4.37а]{inprocessing}
+		
+		Пусть $ M $ --- предкомпактное множество метрического пространства $ X $.
+		Его аппроксимативной размерностью или энтропией называется предел 
+		$$ \gamma = -\lim\limits_{\varepsilon \to 0} \tfrac{\ln N(\varepsilon)}{\ln \varepsilon}, $$
+		где $ N(\varepsilon) $ --- наименьшее число открытых шаров радиуса $ \varepsilon $,
+		которыми можно покрыть множество $ M $.
+		
+		Пусть $ \tfrac{1}{2(n + 1)} < \varepsilon \leqslant \tfrac{1}{2n} $.
+		Покажем, что $ N(\varepsilon) = n + 1 $.
+		Отрезок $ [0, 1] $ можно покрыть шарами радиуса $ \varepsilon $ 
+		с центрами в точках $ \tfrac{1}{2n + 2} + \tfrac{k}{n + 1} $.
+		Действительно, расстояние от всякой точки отрезка до одного из центров не больше $ \tfrac{1}{2(n + 1)} $,
+		поэтому всякая точка отрезка попадает в один из шаров.
+		
+		Предположим, что шаров меньше, чем $ n + 1 $.
+		Представим отрезок в виде объединения 
+		$$ [0, 1] = \bigcup\limits_{i = 0}^{n - 2} [\tfrac{i}{n}, \tfrac{i + 1}{n}) \cup [\tfrac{n - 1}{n}, 1]. $$
+		Если в каком-то из них не содержится центра шара из покрытия, то центр этого отрезка не будет покрыт
+		(так как расстояние от него до его концов равно $ \tfrac{1}{2n} $, а шары открыты).
+		Пусть $ a_1 < \ldots < a_n $ --- координаты центров шаров.
+		Тогда $ a_k - a_{k - 1} < 2\varepsilon < \tfrac{1}{n} $,
+		$ a_1 < \varepsilon < \tfrac{1}{2n} $ и $ 1 - a_n < \tfrac{1}{2n} $,
+		иначе точка между $ a_{k - 1} $ и $ a_{k} $ или точка 0 или точка $ 1 $ не будет содержаться в покрытии.
+		Отсюда 
+		$$ 1 - 0 = a_1 - 0 + \sum\limits_{i = 1}^{n - 1} a_{k + 1} - a_{k} + 1 - a_n < \tfrac{1}{2n} + \tfrac{n - 1}{n} + \tfrac{1}{2n} = 1, $$
+		противоречие.
+		Следовательно, шаров не может быть меньше $ n + 1 $.
+		
+		Из доказанного следует, что достаточно посчитать следующие пределы:
+		$$ -\lim\limits_{n \to +\infty} \tfrac{\ln (n + 1)}{\ln \tfrac{1}{2(n + 1)}}
+		= \lim\limits_{n \to +\infty} \tfrac{\ln (n + 1)}{\ln(n + 1) + \ln 2} = 1 $$
+		и
+		$$ -\lim\limits_{n \to +\infty} \tfrac{\ln (n + 1)}{\ln \tfrac{1}{2n}}
+		= \lim\limits_{n \to +\infty} \tfrac{\ln (n + 1)}{\ln(n + 1) + \ln(\tfrac{n}{n + 1}) + \ln 2} = 1. $$
+		Всякий предел по последовательности, сходящейся к 0, лежит между этими двумя числами
+		и поэтому равен 1. 
+		Тогда предел $ -\lim\limits_{\varepsilon \to 0} \tfrac{\ln N(\varepsilon)}{\ln \varepsilon} $ 
+		существует (по Гейне) и равен 1.
+		
+		Следовательно, аппроксимативная размерность отрезка равна 1.
+	\end{problem}
+	
+	\begin{problem}[Задача 5.20а]{inprocessing}
+		
+		Пусть $ X = W^1_2[-\pi, \pi] $ --- пополнение пространства один раз непрерывно дифференцируемых функций
+		с нормой $ ||f||^2 = \int\limits_{-\pi}^{\pi} (f(x)^2 + f'(x)^2)dx $. 
+		Докажем, что функционал $ F \colon X \to \mathbb{R} $, заданный формулой $ F(f) = f(0) $,
+		линеен и ограничен, а также вычислим его норму.
+		
+		Имеем из формулы Ньютона-Лейбница $ f(0) = f(x) + \int\limits_{x}^{0} f'(y)dy $.
+		Отсюда
+		$$ |f(0)|^2 = |f(a) + \int\limits_{x}^{0} f'(y)dy|^2 \leqslant (|f(x)| + |\int\limits_{x}^{0} f'(y)dy|)^2
+		\leqslant 2|f(x)|^2 + 2|\int\limits_{x}^{0} f'(y)dy|^2 \leqslant $$
+		$$ \leqslant 2|f(x)|^2 + 2|\int\limits_{-\pi}^{\pi} |f'(y)|dy|^2
+		\leqslant 2|f(x)|^2 + 2(2\pi)\int\limits_{-\pi}^{\pi} f'(y)^2dy. $$
+		Интегрируя неравенство выше по отрезку $ [-\pi, \pi] $ по переменной $ x $ получаем
+		$$ 2\pi |f(0)|^2 = \int\limits_{-\pi}^{\pi} f(x)^2dx + 8\pi^2 \int\limits_{-\pi}^{\pi} f'(y)^2dy
+		\leqslant 8\pi^2 ||f||^2. $$
+ 		Отсюда $ |f(0)| < 2\sqrt{\pi}||f|| $.
+ 		
+	\end{problem}
+	
+	\begin{problem}[Задача 6.65]{inprocessing}
+		
+		Оператор проектирования $ P \colon H \to H $ на пространство $ H_0 $ вдоль пространства $ H_1 $
+		называется ортопроектором, если $ H_0 $ и $ H_1 $ ортогональны.
+		
+		Пусть $ P_1 $ и $ P_2 $ --- ортопроекторы в гильбертовом пространстве и $ ||P_1 - P_2|| < 1 $.
+		Докажем, что $ \Image P_1 = \Image P_2 $.
+		Пусть $ x \in \Image P_1 $. Предположим, что $ P_2x = 0 \in \Image P_2 $.
+		Тогда $ ||(P_1 - P_2)x|| = ||P_1x - P_2x|| = ||P_1x|| = ||x|| $.
+		По предположению $ ||P_1 - P_2|| < 1 $, поэтому $ x = 0 $.
+		Следовательно, $ P_2 $ инъективно отображает $ \Image P_1 $ в $ \Image P_2 $.
+		Таким образом, $ \dim \Image P_1 \leqslant \dim \Image P_2 $.
+		Аналогично $ \dim \Image P_2 \leqslant \dim \Image P_1 $.
+		Отсюда $ \dim \Image P_1 = \dim \Image P_2 $.
+		
+		Пусть $ P_1 $ --- ортопроектор на собственное подпространство $ H_0 $ вдоль пространства $ H_1 $,
+		а $ P_2 = 0 $ --- нулевой оператор.
+		Тогда $ ||P_1 - P_2|| = ||P_1|| $. Норма ненулевого ортопроектора всегда равна 1.
+		Действительно, пусть $ x = h_0 + h_1 $, где $ h_i \in H_i $.
+		Тогда $ ||P_1x||^2 = ||h_0||^2 = ||x||^2 - ||h_1||^2 \leqslant ||x||^2 $,
+		откуда $ ||P_1|| \leqslant 1 $. Для $ 0 \neq h_0 \in H_0 $ получаем
+		$ ||P_1h_0|| = ||h_0|| $. Поэтому $ ||P_1|| = 1 $.
+		
+		Тогда $ \dim \Image P_2 = 0 < \dim \Image P_1 $, но $ ||P_1 - P_2|| = 1 $.
+		
+	\end{problem}
+	
+	\begin{problem}[Задача 7.51]{inprocessing}
+		
+		\begin{proposition}
+			Последовательность $ x_n = (x_i^{(n)}) $ в $ l_{\infty} = (l_1)^* $ сходится $ \ast $-слабо к $ x = (x_i) $
+			тогда и только тогда, когда
+			\begin{enumerate}
+				\item существует такое $ C $, что $ ||x_n||_{l_{\infty}} < C $ для всех $ n \in \mathbb{N} $;
+				\item $ \lim\limits_{n \to +\infty} x_k^{(n)} = x_k $ для всех $ k \in \mathbb{N} $.
+			\end{enumerate}
+		\end{proposition}
+		
+		\begin{proof}
+			
+			Пусть $ y \in l_1 $.
+			По определению $ \ast $-слабой сходимости 
+			последовательность $ x_k(y) $ имеет предел и, следовательно, ограничена некоторой константой $ C(y) $.
+			По теореме Банаха-Штейнгауза существует такая константа $ C_0 $, что $ ||x_n||_{l_{\infty}} < C_0 $
+			для всех $ n \in \mathbb{N} $.
+			
+			Пусть $ e_k $ --- элемент $ l_1 $, содержащий единицу на $ k $-й позиции и нули на всех остальных.
+			Тогда $ x_n(e_k) = x_k^{(n)} $.
+			Из определения $ \ast $-слабой сходимости имеем сходимость предела
+			$$ \lim\limits_{n \to +\infty} x_k^{(n)} = \lim\limits_{n \to +\infty} x_n(e_k) = x(e_k) = x_k. $$
+			
+			Пусть $ y = (y_1, y_2, \ldots) $ --- снова элемент из $ l_1 $ и выполнены условия (1) и (2).
+			Фиксируем $ \varepsilon > 0 $. Так как ряд $ \sum\limits_{i = 1}^{+\infty} y_i $ сходится абсолютно,
+			то для некоторого достаточно большого $ N $ сумма ряда $ \sum\limits_{i = N + 1}^{+\infty} |y_i| < \varepsilon $.
+			Пусть $ D = \sum\limits_{i = 1}^{N} |y_i| $ --- константа.
+			По условию $ (1) $ найдётся $ C $ такое, что $ |x_i^{(n)}| < C $ для любых $ i, n \in \mathbb{N} $.
+			Кроме того, можно считать, что $ |x_i| < C $ для всех $ i \in \mathbb{N} $.
+			Также возьмём $ M $ такое, что $ |x_i^{(n)} - x_i| < \varepsilon $ при всех $ i \leqslant N $ и $ n > M $.
+			Имеем
+			$$ |x_n(y) - x(y)| = |\sum\limits_{i = 1}^{+\infty} (x_n(y) - x(y))|
+			\leqslant \sum\limits_{i = 1}^{N} |x_i^{(n)}y_i - x_iy_i|
+			+ \sum\limits_{i = N + 1}^{+\infty} |x_i^{(n)}y_i - x_iy_i|
+			= $$
+			$$ = \sum\limits_{i = 1}^{N} |x_i^{(n)} - x_i||y_i|
+			+ \sum\limits_{i = N + 1}^{+\infty} |x_i^{(n)} - x_i||y_i|
+			\leqslant \varepsilon\sum\limits_{i = 1}^{N}|y_i|
+			+ 2C\varepsilon < \varepsilon(D + 2C). $$
+			Поскольку $ \varepsilon $ было произвольным, то последовательность $ x_n(y) $ сходится к $ x(y) $.
+		\end{proof}
+		
+	\end{problem}
+	
+	\begin{problem}[Задача 9.43б]{inprocessing}
+		
+		Рассмотрим оператор $ A $ на пространстве $ L_2[0, 1] $, действующий по правилу
+		$$ A \colon x \mapsto (t \mapsto x(1 - t)). $$
+		Тогда $ (A^2x)(t) = x(1 - (1 - t)) = x(t) $, поэтому $ A^2 = \Id $.
+		
+		Проверим, что $ ||A|| = 1 $. Действительно,
+		$$ ||Ax|| = \int\limits_{0}^{1} |x(1 - t)|dt = -\int\limits_{1}^{0} |x(s)|ds = \int\limits_{0}^{1} |x(s)|ds = ||x||. $$
+		
+		Докажем, что расстояние от $ A $ до множества необратимых операторов равно $ 1 $.
+		Имеем $ A - A = 0 $ --- необратимый оператор, поэтому норма достигается.
+		Пусть теперь $ ||B|| < 1 $. Докажем, что $ A - B $ обратим.
+		Имеем $ (A - B) = A(\Id - A^{-1}B) $ и $ ||A^{-1}B|| = ||AB|| \leqslant ||A||\cdot ||B|| < 1 $.
+		Тогда ряд $ \sum\limits_{k = 0}^{+\infty} (A^{-1}B)^k $ сходится равномерно (как последовательность частичных сумм-операторов) к некоторому оператору $ C $.
+		Положим $ C_n = \sum\limits_{k = 0}^{n} (A^{-1}B)^k $
+		Имеем $ C_nA^{-1}(A - B) = C_n(\Id - A^{-1}B) = \Id - (A^{-1}B)^n \to \Id $ при $ n \to +\infty $.
+		Следовательно, $ CA^{-1}(A - B) = \Id $.
+		Далее, $ (A - B)C_nA^{-1} = AA^{-1}(A - B)C_nA^{-1} = A(\Id - A^{-1}B)C_nA^{-1} = A(\Id - (A^{-1}B)^n)A^{-1}
+		= \Id = A(A^{-1}B)^nA^{-1} \to \Id $ при $ n \to +\infty $. Отсюда $ CA^{-1}(A - B) = \Id $.
+		Таким образом, оператор $ A - B $ действительно обратим и обратным к нему является оператор $ CA^{-1} $.
+	\end{problem}
+	
+\end{document}

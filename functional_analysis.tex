@@ -1,0 +1,1821 @@
+\documentclass[12pt]{article}
+%\documentclass[12pt]{amsart}
+
+\pagestyle{plain}
+\usepackage[margin=3cm]{geometry} 
+
+\usepackage{amsmath,amssymb,amsfonts,enumerate,latexsym, amsthm,textcomp,wasysym,longtable,dsfont}
+\usepackage{cmap}
+\usepackage{subfiles}
+
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% \usepackage{indentfirst}
+\usepackage[matrix, arrow, curve]{xy} % Для коммутативных диаграмм
+
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{verbatim}
+\makeatletter
+\def\@settitle{\begin{center}%
+		\baselineskip14\p@\relax
+		\bfseries
+		\large \@title
+	\end{center}%
+}
+\makeatother
+
+\usepackage{cancel}
+\usepackage{graphicx}
+% \graphicspath{{pictures/}}
+% \DeclareGraphicsExtensions{.pdf,.png,.jpg}
+%\usepackage{russian}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% % commands for making comments
+%\usepackage[dvipsnames]{xcolor}
+\newcommand{\YP}[1]{\footnote{\textcolor{red}{YP: #1}}}
+\newcommand{\yp}[1]{\leavevmode{\color{red}{#1}}}
+% {\textcolor{orange}{#1}} 
+\usepackage[normalem]{ulem}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{hyperref}
+\usepackage{tikz,tikz-cd} % Ещё для коммутативных диаграмм
+
+
+% \textheight=270mm
+% \textwidth=190mm
+% \voffset=-40mm
+% \hoffset=-35mm
+% \pagestyle{empty}
+% 
+% \\SLoppy
+
+
+
+\emergencystretch=5pt
+
+\newtheorem{theorem}{Теорема}
+\newtheorem{proposition}[theorem]{Предложение}
+\newtheorem*{definition}{Определение}
+\newtheorem{lemma}[theorem]{Лемма}
+\newtheorem{corollary}[theorem]{Следствие}
+
+
+\numberwithin{theorem}{section}
+
+\theoremstyle{definition}
+
+\newenvironment{example}{\indent \textbf{Пример.}}{$ \hfill \bigstar $}
+
+%\newcommand{\defin}[2]{\hypertarget{#2}{{\color{red} #1}} \label{def:#2}}
+\newcommand{\defin}[2]{\hypertarget{#2}{{\color{red} #1}}}
+
+
+\newtheorem*{remark*}{Замечание}
+
+\newcommand{\Alt}{\mathfrak{A}}
+\newcommand{\Sym}{\mathfrak{S}}
+\newcommand{\Q}{\mathrm{Q}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\Dic}{\mathrm{Dic}}
+\newcommand{\rC}{\mathrm{C}}
+\newcommand{\T}{\mathrm{T}}
+\newcommand{\rO}{\mathrm{O}}
+\newcommand{\I}{\mathrm{I}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\KK}{\mathbb{K}}
+\newcommand{\LL}{\mathbb{L}}
+
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\setsigmaalg}{\mathfrak{A}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\calN}{\mathcal{N}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calP}{\mathcal{P}}
+
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Tor}{\operatorname{T}}
+\newcommand{\AGL}{\operatorname{AGL}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Qrn}{\operatorname{Q}_8}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\PSU}{\operatorname{PSU}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\projective}{\mathbb{P}}
+\newcommand{\affine}{{\mathbb{A}}}
+\newcommand{\characteristic}{\operatorname{char}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rd}{\operatorname{rd}}
+\newcommand{\ed}{\operatorname{ed}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\ab}[1]{#1^{\mathrm{ab}}}
+
+\newcommand{\prob}{\operatorname{P}}
+\newcommand{\events}{\mathfrak{F}}
+\newcommand{\expect}{\operatorname{E}}
+\newcommand{\disp}{\operatorname{D}}
+\newcommand{\cov}{\operatorname{Cov}}
+
+\newcommand{\Bor}{\operatorname{Bor}}
+\newcommand{\Top}{\mathfrak{Top}}
+\newcommand{\Meas}{\mathfrak{Meas}}
+
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Image}{\operatorname{Im}}
+\newcommand{\ind}{\mathds{1}}
+\newcommand{\diff}{\mathrm{d}}
+\newcommand{\nrm}[1]{\lVert #1 \rVert}
+
+
+
+% Цвета
+\definecolor{linkcolor}{HTML}{0000FF} % цвет ссылок
+\definecolor{urlcolor}{HTML}{0000FF} % цвет гиперссылок
+\definecolor{citecolor}{HTML}{0000FF} % цвет ссылки на статью
+\hypersetup{pdfstartview=FitH, linkcolor=linkcolor, urlcolor=urlcolor, citecolor=citecolor, colorlinks=true}
+
+% Пробелы, отступы и выделения
+\definecolor{todocolor}{HTML}{FF4500} % цвет todo
+\newcommand{\TODO}[1]{\textcolor{todocolor}{НУЖНО: #1}}
+\renewcommand\labelenumi{\rm (\arabic{enumi})}
+\renewcommand\theenumi{\rm (\arabic{enumi})}
+% Определение множества
+\newcommand{\defineset}[2]{\left\{
+	\left.
+	#1
+	\right\vert
+	#2
+	\right\}}
+
+% Кусочное определение функции
+\newcommand{\definefuntwo}[4]{
+	\begin{cases}
+		#1, & #2; \\
+		#3, & #4.
+	\end{cases}
+}
+
+\newcommand{\definefunfour}[8]{
+	\begin{cases}
+		#1, & #2; \\
+		#3, & #4; \\
+		#5, & #6; \\
+		#7, & #8.
+	\end{cases}
+}
+
+\newcommand{\spmatrix}[4]{
+	\left( \begin{smallmatrix}
+		#1 & #2 \\
+		#3 & #4
+	\end{smallmatrix} \right)
+}
+
+\makeatletter
+\pgfmathdeclarefunction{erfq}{1}{%
+	\begingroup
+	% sign = ±1
+	\pgfmathparse{#1 > 0 ? 1 : -1}\edef\sign{\pgfmathresult}%
+	% x = |#1|
+	\pgfmathparse{abs(#1)}\edef\x{\pgfmathresult}%
+	% t = 1/(1+0.3275911*x)
+	\pgfmathparse{1/(1+0.3275911*\x)}\edef\t{\pgfmathresult}%
+	% polynomial approximation
+	\pgfmathparse{%
+		1 - (((((1.061405429*\t - 1.453152027)*\t) 
+		+ 1.421413741)*\t - 0.284496736)*\t 
+		+ 0.254829592)*\t * exp(-(\x*\x))%
+	}\edef\y{\pgfmathresult}%
+	% restore sign
+	\pgfmathparse{(\sign)*\y}%
+	\pgfmath@smuggleone\pgfmathresult%
+	\endgroup
+}
+\makeatother
+
+
+\setcounter{section}{-1}
+
+\title{Функциональный анализ}
+\author{(Ещё не)алгебраист}
+
+
+\begin{document}
+	\maketitle
+	
+	\section*{Предисловие}
+	
+	\tableofcontents
+	
+	
+	\section{Предварительные сведения} \label{preparing}
+	
+	\subsection{Обозначения}
+	
+	%В работе приняты следующие обозначения:
+	
+	\begin{itemize}
+		\item f
+	\end{itemize}
+	
+	\subsection{Теория категорий}
+	
+	\subsubsection{Категории}
+	
+	Категория $\mathcal{C}$ состоит из:
+	
+	\begin{itemize}
+		\item класса объектов $\mathrm{Ob}(\mathcal{C})$,
+		\item для каждой пары объектов $X,Y \in \mathrm{Ob}(\mathcal{C})$ множества морфизмов $\mathrm{Hom}_{\mathcal{C}}(X,Y)$,
+		\item операции композиции морфизмов
+		\[
+		\circ: \mathrm{Hom}_{\mathcal{C}}(Y,Z) \times \mathrm{Hom}_{\mathcal{C}}(X,Y) \to \mathrm{Hom}_{\mathcal{C}}(X,Z),
+		\]
+		удовлетворяющей аксиомам:
+		\begin{enumerate}
+			\item ассоциативность: если $f \in \mathrm{Hom}(X,Y)$, $g \in \mathrm{Hom}(Y,Z)$, $h \in \mathrm{Hom}(Z,W)$, то
+			\[
+			h \circ (g \circ f) = (h \circ g) \circ f,
+			\]
+			\item единичность: для каждого объекта $X$ существует единичный морфизм $\mathrm{id}_X \in \mathrm{Hom}(X,X)$, такой что для любого $f \in \mathrm{Hom}(X,Y)$ и $g \in \mathrm{Hom}(Z,X)$
+			\[
+			f \circ \mathrm{id}_X = f, \quad \mathrm{id}_X \circ g = g.
+			\]
+		\end{enumerate}
+	\end{itemize}
+	
+	Примеры:
+	\begin{itemize}
+		\item Категория \textbf{Set}: объекты — множества, морфизмы — функции между ними.
+		\item Категория \textbf{Grp}: объекты — группы, морфизмы — гомоморфизмы групп.
+	\end{itemize}
+	
+	\subsubsection{Функторы}
+	
+	Функтор $F:\mathcal{C}\to \mathcal{D}$ между категориями $\mathcal{C}$ и $\mathcal{D}$ состоит из:
+	\begin{itemize}
+		\item отображения объектов $F: \mathrm{Ob}(\mathcal{C}) \to \mathrm{Ob}(\mathcal{D})$,
+		\item для каждой пары объектов $X,Y \in \mathcal{C}$ отображения морфизмов
+		\[
+		F: \mathrm{Hom}_{\mathcal{C}}(X,Y) \to \mathrm{Hom}_{\mathcal{D}}(F(X),F(Y)),
+		\]
+	\end{itemize}
+	такое, что выполняются:
+	\begin{enumerate}
+		\item $F(\mathrm{id}_X) = \mathrm{id}_{F(X)}$ для любого $X \in \mathcal{C}$,
+		\item $F(g \circ f) = F(g) \circ F(f)$ для любых $f \in \mathrm{Hom}(X,Y), g \in \mathrm{Hom}(Y,Z)$.
+	\end{enumerate}
+	
+	Примеры:
+	\begin{itemize}
+		\item Функтор $U: \mathbf{Grp} \to \mathbf{Set}$, забывающий групповую структуру.
+		\item Функтор $F: \mathbf{Set} \to \mathbf{Set}$, $F(X) = X \times X$, $F(f) = f \times f$.
+	\end{itemize}
+	
+	\subsubsection{Морфизмы функторов}
+	
+	Пусть заданы категории $\mathcal{C}$ и $\mathcal{D}$ и два функтора $F, G : \mathcal{C} \to \mathcal{D}$. 
+	Естественным преобразованием от $F$ к $G$ называется семейство морфизмов в категории $\mathcal{D}$
+	\[
+	\eta_X : F(X) \to G(X), \qquad X \in \mathrm{Ob}(\mathcal{C}),
+	\]
+	которое является естественным по $X$ в следующем смысле: для каждого морфизма $f : X \to Y$ в категории $\mathcal{C}$ диаграмма
+	\[
+	\begin{tikzcd}
+		F(X) \ar{r}{F(f)} \ar{d}{\eta_X} & F(Y) \ar{d}{\eta_Y} \\
+		G(X) \ar{r}{G(f)} & G(Y)
+	\end{tikzcd}
+	\]
+	коммутирует. Такое семейство обозначают $\eta : F \Rightarrow G$ и называют естественным преобразованием между функторaми.
+	
+	Естественное преобразование $\eta : F \Rightarrow G$ называется естественным изоморфизмом, или изоморфизмом функторов, если каждый морфизм $\eta_X : F(X) \to G(X)$ является изоморфизмом в категории $\mathcal{D}$. 
+	В этом случае функторы $F$ и $G$ называются изоморфными и обозначаются $F \cong G$.
+	
+	\subsubsection{Изоморфные функторы}
+
+	Пусть $F:\mathcal{C}\to \mathbf{Set}$ — функтор. Объект $X \in \mathcal{C}$ называется представляющим $F$, если существует изоморфизм функторов
+	\[
+	\mathrm{Hom}_{\mathcal{C}}(X,-) \cong F.
+	\]
+	
+	Аналогично, для контравариантного функтора $G:\mathcal{C}^{op}\to \mathbf{Set}$, объект $Y$ представляет $G$, если
+	\[
+	\mathrm{Hom}_{\mathcal{C}}(-,Y) \cong G.
+	\]
+
+	Категории $\mathcal{C}$ и $\mathcal{D}$ эквивалентны, если существуют функторы $F:\mathcal{C}\to\mathcal{D}$ и $G:\mathcal{D}\to\mathcal{C}$ и естественные изоморфизмы
+	\[
+	G \circ F \cong \mathrm{Id}_{\mathcal{C}}, \quad F \circ G \cong \mathrm{Id}_{\mathcal{D}}.
+	\]
+	
+	Функторы $F:\mathcal{C}\to \mathcal{D}$ и $G:\mathcal{D}\to \mathcal{C}$ называются сопряжёнными (обозначение $F \dashv G$), если существует естественная биекция
+	\[
+	\mathrm{Hom}_{\mathcal{D}}(F(X), Y) \cong \mathrm{Hom}_{\mathcal{C}}(X, G(Y))
+	\]
+	естественная по $X \in \mathcal{C}$ и $Y \in \mathcal{D}$.
+	
+	Пример:
+	\begin{itemize}
+		\item Функтор $F: \mathbf{Set} \to \mathbf{Grp}$, $F(X)$ — свободная группа на множестве $X$, сопряжён с забывающим функтора $U: \mathbf{Grp} \to \mathbf{Set}$.
+	\end{itemize}
+	
+	
+	\subsection{Лемма Цорна}
+	
+	Напомним несколько определений, относящихся к отношения порядка на множествах.
+	
+	\defin{Отношением частичного порядка}{partial-order} 
+	$ \leqslant $ на множестве $ X $ называется подмножество $ R_{\leqslant} \subset X \times X $,
+	принадлежность к которому пары $ (a, b) $ обозначается через $ a \leqslant b $ или $ b \geqslant a $, 
+	такое, что выполнено
+	\begin{enumerate}
+		\item $ \forall a \in X a \leqslant a $;
+		\item $ \forall a, b \in X (a \leqslant b) \wedge (a \leqslant b) \Rightarrow a = b $;
+		\item $ \forall a, b, c \in X (a \leqslant b) \wedge (b \leqslant c) \Rightarrow a \leqslant c $.
+	\end{enumerate}
+	Мы также говорим, что $ a $ меньше или равно $ b $, если $ a \leqslant b $
+	и что $ b $ больше или равно $ a $, если $ b \geqslant a $.
+	Пара $ (X, \leqslant) $ называется \defin{частично упорядоченным множеством}{partially-ordered-set} 
+	или сокращённо \defin{ЧУМ}{poset}.
+	
+	Если для любых $ a, b \in X $ верно хотя бы одно из двух $ a \leqslant b $ и $ a \geqslant b $,
+	то отношение порядка $ \leqslant $ называется отношением \defin{линейного порядка}{total},
+	а пара $ (X, \leqslant) $ --- \defin{линейно упорядоченным подмножеством}{lineary-ordered-set}.
+	
+	Элементы $ a, b \in X $ такие, что не выполнено ни одно из неравенств
+	$ a \leqslant b $ и $ b \leqslant a $ мы будем называть \defin{несравнимыми}{non-comparable}.
+	
+	Если $ Y \subset X $ --- подмножество и $ \leqslant $ --- отношение порядка на $ X $,
+	то оно индуцирует отношение порядка $ \leqslant_Y $ на $ Y $ путём ограничения $ R_{\leqslant} $ на $ Y \times Y $.
+	Можно проверить, что оно продолжает удовлетворять аксиомам. Более того, если отношение порядка было линейным,
+	то его ограничение останется линейным.
+	В большинстве случаев мы будем опускать индекс в записи $ \leqslant_Y $.
+	
+	Линейно упорядоченное подмножество $ (Y, \leqslant) $ в ЧУМе $ (X, \leqslant) $ мы будем называть \defin{цепочкой}{chain}
+	(заметьте, что $ Y $ не обязано быть конечным или счётным в этом определении).
+	
+	Элемент $ x \in X $ в ЧУМе $ (X, \leqslant) $ называется \defin{максимальным}{maximal-element},
+	если для любого $ y \in X $ неравенство $ x \leqslant y $ влечёт равенство: $ x = y $.
+	Другими словами, элемент максимален, если в множестве нет неравных ему больших его элементов.
+	ЧУМ может содержать несколько или даже бесконечно много максимальных элементов, которые попарно несравнимы друг с другом.
+	
+	Элемент $ x \in X $ в ЧУМе $ (X, \leqslant) $ называется \defin{верхней гранью}{upper-bound} для подмножества $ Y $,
+	если для любого $ y \in Y $ выполнено $ y \leqslant x $ (заметьте, что $ x $ должен быть сравним со всеми элементами подмножества $ Y $).
+	
+	Теперь мы можем сформулировать лемму Цорна --- утверждение, которое эквивалентно аксиоме выбора в системе аксиом Цермело-Фенкеля
+	и которое мы принимаем без доказательства (несмотря на то, что она называется леммой).
+	
+	\begin{lemma}[Цорна]
+		Пусть $ (X, \leqslant) $ --- частично упорядоченное множество.
+		Предположим, что $ X $ не пусто. Также предположим, что всякая цепочка $ Y \subset X $ обладает верхней гранью в $ X $.
+		Тогда в $ X $ существует максимальный элемент.
+	\end{lemma}
+	
+	Покажем классический пример применения леммы Цорна, результатом которого мы будем пользоваться на протяжении всех последующих 
+	разделов.
+	
+	\begin{theorem}
+		Пусть $ \Bbbk $ --- поле и $ V $ --- векторное пространство над полем $ \Bbbk $.
+		Тогда $ V $ обладает базисом.
+	\end{theorem}
+	
+	\begin{proof}
+		Рассмотрим множество $ \calB $ состоящее из всех линейно независимых семейств векторов $ V $, включая пустое семейство.
+		По построению это множество не пусто (то, что $ \calB $ является множеством следует из аксиомы булеана и из аксиом схемы аксиом выделения).
+		
+		Множество $ \calB $ с отношением порядка --- включением --- является частично упорядоченным.
+		Пусть $ \calA \subset \calB $ --- цепочка.
+		Рассмотрим $ Z = \bigcup\limits_{A \in \calA} A $.
+		Если какой-то конечный набор векторов $ Z' $ лежит в $ Z $, то он содержится в некотором множестве $ A' \in \calA $
+		по построению $ Z $. Тогда этот набор линейно независим. Следовательно, $ Z $ --- 
+		семейство линейно независимых векторов и $ Z \in \calB $.
+		По построению $ Z $ является верхней гранью для $ \calB $.
+		Тогда по лемме Цорна в $ \calB $ существует максимальный элемент $ B $.
+		
+		Предположим, что система $ B $ не полна в $ V $, то есть существует вектор $ v \in V $,
+		который не выражается в виде линейно комбинации элементов из $ B $.
+		Тогда система $ B \cup \{v\} $ линейно независима, что противоречит максимальности $ B $.
+		Следовательно, $ B $ всё-таки полна и является базисом.
+	\end{proof}
+ 	
+ 	Приведём ещё одно полезное утверждение.
+ 	
+ 	\begin{theorem}
+ 		Пусть $ \Bbbk $ --- поле и $ V $ --- векторное пространство над полем $ \Bbbk $.
+ 		Тогда любые два базиса $ V $ равномощны.
+ 	\end{theorem}
+
+
+	\subsection{Топологические пространства}
+	
+	\subsubsection{Основные определения}
+	
+	Пусть \(X\) — множество. \defin{Топологией}{topology} на \(X\) называется некоторое семейство подмножеств \(\mathcal{T}\subseteq\mathcal{P}(X)\), удовлетворяющее аксиомам:
+	\begin{enumerate}
+		\item \(\varnothing\in\mathcal{T}\) и \(X\in\mathcal{T}\);
+		\item если \(\{U_i\}_{i\in I}\subseteq\mathcal{T}\), то \(\bigcup_{i\in I} U_i \in \mathcal{T}\);
+		\item если \(U_1,\dots,U_n\in\mathcal{T}\), то \(\bigcap_{k=1}^n U_k\in\mathcal{T}\).
+	\end{enumerate}
+	Пара \((X,\mathcal{T})\) называется \defin{топологическим пространством}{topological-space}.
+	
+	Элементы \(\mathcal{T}\) называются \defin{открытыми}{open} подмножествами, а подмножество \(F\subseteq X\) называется \defin{замкнутым}{closed}, если \(X\setminus F\) открыто.
+	
+	Пусть \((X,\mathcal{T}_X)\) и \((Y,\mathcal{T}_Y)\) — топологические пространства. Отображение \(f:X\to Y\) называется \defin{непрерывным}{continuous}, если для каждого \(V\in\mathcal{T}_Y\) множество \(f^{-1}(V)\) принадлежит \(\mathcal{T}_X\).
+	Непрерывное отображение \(f:X\to Y\) называется \defin{гомеоморфизмом}{homeo}, если оно обладает обратным к нему непрерывным отображением $ g \colon Y \to X $, то есть $ f \circ g = \id_{Y}, g \circ f = \id_{X} $. Гомеоморфизм всегда является биективным отображением.
+	
+	Непрерывное отображение $ f \colon X \to Y $ называется \defin{замкнутым}{closed-map}, если при его действии замкнутые подмножества отображаются в замкнутые. Аналогично, $ f $ называется \defin{открытым}{open-map}, если под действием $ f $
+	открытые подмножества отображаются в открытые.
+	Несложно проверить, что биективное непрерывное отображение является гомеоморфизмом тогда и только тогда,
+	когда оно замкнуто и тогда и только тогда, когда оно открыто.
+	
+	Пусть \((X,\mathcal{T})\) — топологическое пространство. Множество \(\mathcal{B}\subseteq\mathcal{T}\) называется \defin{базой}{basis} топологии \(\mathcal{T}\), если выполнены два условия:
+	\begin{enumerate}
+		\item для каждой точки \(x\in X\) существует \(B\in\mathcal{B}\) такое, что \(x\in B\);
+		\item если \(B_1,B_2\in\mathcal{B}\) и \(x\in B_1\cap B_2\), то существует \(B_3\in\mathcal{B}\) такое, что \(x\in B_3\subseteq B_1\cap B_2\).
+	\end{enumerate}
+	Топология \(\mathcal{T}\) тогда состоит из всех объединений элементов \(\mathcal{B}\).
+	
+	Множество подмножеств \(\mathcal{S}\subseteq\mathcal{P}(X)\) называется \defin{предбазой}{prebasis} топологии на \(X\), если все конечные пересечения элементов \(\mathcal{S}\) образуют базу некоторой топологии на \(X\). 
+	Говорят, что топология $ \mathcal{T} $ \defin{порождена}{generated-topology} \(\mathcal{S}\), 
+	если $ \mathcal{T} $ — наименьшая топология, 
+	содержащая каждое множество из \(\mathcal{S}\).
+	
+	\begin{theorem}[о проверке непрерывности на базе и предбазе] \label{continuous maps}
+		Пусть \(f \colon X \to Y\) — отображение множеств и $ \mathcal{T}_X, \mathcal{T}_Y $ 
+		--- топологии на $ X $ и $ Y $, соответственно.
+		Пусть $ \mathcal{B}_Y $ --- база топологии $ \mathcal{T}_Y $ на $ Y $,
+		а $ \mathcal{S}_Y $ --- предбаза этой топологии.
+		Тогда следующие утверждение эквивалентны:
+		\begin{enumerate}
+			\item $ f $ --- непрерывно;
+			\item для каждого \(B\in\mathcal{B}_Y\) множество \(f^{-1}(B) \in \mathcal{T}_X\) открыто в \(X\).
+			\item для любого \(S\in\mathcal{S}_Y\) множество \(f^{-1}(S \in \mathcal{T}_X)\) открыто в \(X\).
+		\end{enumerate}
+	\end{theorem}
+	
+	\begin{proof}
+		Сначала отметим два общих факта об обратных прообразах:
+		\[
+		f^{-1}\Bigl(\bigcup_{i\in I} A_i\Bigr)=\bigcup_{i\in I} f^{-1}(A_i),
+		\qquad
+		f^{-1}\Bigl(\bigcap_{j=1}^n A_j\Bigr)=\bigcap_{j=1}^n f^{-1}(A_j),
+		\]
+		которые верны для любого отображения \(f\) и любых семейств множеств \(\{A_i\}_{i\in I}\) и \(\{A_j\}_{j=1}^n\).
+		
+		\medskip
+		
+		\textbf{(1) \(\Rightarrow\) (2), (3).}  
+		Если \(f\) непрерывно, то по определению для любого открытого множества \(V\in\mathcal{T}_Y\) полный прообраз \(f^{-1}(V)\) открыт в \(X\). Поскольку все элементы базы \(\mathcal B_Y\) и все элементы предбазы \(\mathcal S_Y\) являются открытыми в \(\mathcal T_Y\), их полный прообразы также открыты в \(\mathcal T_X\). Таким образом (1) влечёт и (2), и (3).
+		
+		\medskip
+		
+		\textbf{(2) \(\Rightarrow\) (1).}  
+		Пусть выполнено (2), то есть для каждого \(B\in\mathcal B_Y\) множество \(f^{-1}(B)\) открыто в \(X\). Так как \(\mathcal B_Y\) является базой топологии \(\mathcal T_Y\), любое открытое множество \(V\in\mathcal T_Y\) представимо в виде объединения базовых элементов:
+		\[
+		V=\bigcup_{i\in I} B_i,\qquad B_i\in\mathcal B_Y.
+		\]
+		Тогда, пользуясь тем фактом, что полный прообраз переводит объединения в объединения, получаем
+		\[
+		f^{-1}(V)=\bigcup_{i\in I} f^{-1}(B_i).
+		\]
+		По предположению каждое \(f^{-1}(B_i)\) открыто, а объединение открытых множеств также открыто. Следовательно \(f^{-1}(V)\in\mathcal T_X\) для любого \(V\in\mathcal T_Y\), то есть \(f\) непрерывно. Это доказывает (2)\(\Rightarrow\)(1).
+		
+		\medskip
+		
+		\textbf{(3) \(\Rightarrow\) (2).}  
+		Пусть выполнено (3), то есть для любого \(S\in\mathcal S_Y\) множество \(f^{-1}(S)\) открыто в \(X\). Напомним, что из предбазы \(\mathcal S_Y\) получается база \(\mathcal B_Y\) как множество всех конечных пересечений элементов предбазы:
+		\[
+		\mathcal B_Y=\big\{\,S_1\cap\cdots\cap S_n \mid n\in\mathbb N,\ S_i\in\mathcal S_Y\,\big\}.
+		\]
+		Возьмём произвольный элемент \(B\in\mathcal B_Y\), тогда \(B=S_1\cap\cdots\cap S_n\) для некоторых \(S_i\in\mathcal S_Y\), и
+		\[
+		f^{-1}(B)=f^{-1}(S_1)\cap\cdots\cap f^{-1}(S_n).
+		\]
+		По предположению каждый \(f^{-1}(S_i)\) открыт, значит их конечное пересечение тоже открыто. Таким образом \(f^{-1}(B)\in\mathcal T_X\) для любого \(B\in\mathcal B_Y\), то есть выполняется (2).
+	\end{proof}
+	
+	\subsubsection{Замыкание и всюду плотные подмножества}
+	
+	\defin{Замыканием}{closure} подмножества \(A\) в топологическом пространстве $ (X, \mathcal{T}) $ называется 
+	пересечение всех замкнутых множеств, содержащих \(A\):
+	\[
+	\overline{A} = \bigcap \{ F\subseteq X \mid F \text{ замкнуто и } A\subseteq F \}.
+	\]  
+	Из аксиом топологии следует, что пересечение замкнутых множеств замкнуто, 
+	так что замыкание \(A\) — это наименьшее замкнутое множество, содержащее \(A\).
+	
+	Множество \(A\subseteq X\) называется \defin{всюду плотным}{dense} в \(X\), если его замыкание совпадает со всем пространством:  
+	\[
+	\overline{A} = X.
+	\]  
+	
+	\begin{lemma} 
+		Подмножество \(A\) всюду плотно тогда и только тогда, когда оно пересекается с любым непустым открытым множеством пространства \(X\).
+	\end{lemma}
+	
+	\begin{proof}
+		Предположим, что $ A $ всюду плотно.
+		Если $ A $ не пересекается с каким-то открытым подмножеством $ U $,
+		то $ A \subset X \setminus U $. Так как $ U $ открыто, то $ X \ U $ и
+		$ X = \overline{A} \subset X \ U $. Тогда $ U $ пусто.
+		
+		Обратно, пусть пересечение $ A $ с любым непустым открытым множеством непусто.
+		Пусть $ Z $ -- замкнутое подмножество содержащее $ A $.
+		Тогда $ A $ не пересекается с открытым подмножеством $ X \ Z $
+		и $ X \ Z = \varnothing $ по предположению пусто. Поэтому $ Z = X $.
+		Следовательно, $ X $ --- единственное замкнутое подмножество, содержащее $ A $
+		и $ \overline{A} = X $.
+	\end{proof}
+	
+	\subsubsection{Вторая аксиома счётности и сепарабельность}
+	
+	Введём два свойства, которые будут периодически встречаться нам в следующих разделах.
+	
+	Будем говорить, что топологическое пространство \((X,\mathcal T)\) удовлетворяет \defin{второй аксиоме счётности}{second-countable}, если существует счётная база для топологии $ \mathcal T $.
+	
+	Топологическое пространство \((X,\mathcal T)\) называется \defin{сепарабельным}{separable}, если в нём существует счётное всюду плотное множество.
+	
+	\medskip
+	
+	\begin{theorem}
+		Топологическое пространство, удовлетворяющее второй аксиоме счётности сепарабельно.
+		Обратное в общем случае не верно.
+	\end{theorem}
+	
+	\begin{proof}
+		Проверим, что вторая аксиома счётности влечёт сепарабельность. 
+		Из каждого непустого \(B_n\) выбираем точку \(x_n\) и построим множество
+		\[
+		D=\{x_n : B_n\neq\varnothing\}.
+		\]
+		По построению \(D\) счётно и пересекается с любым непустым открытым подмножеством из базы топологии.
+		Поскольку открытые подмножества являются объединениями элементов базы,
+		то $ D $ пересекается со всяким непустым открытым множеством.
+		Это означает, что $ D $ всюду плотно.
+		
+		\medskip
+		
+		Приведём пример сепарабельного топологического пространства, не обладающего счётной базой.
+		Рассмотрим пространство \(\mathbb R\) с топологией, состоящей из объединений полуинтервалов \([a,b)\).  
+		
+		Поскольку множество рациональных чисел пересекается с любым непустым полуинтервалом,
+		то это пространство сепарабельно. 
+		
+		От противного докажем, что вторая аксиома счётности не выполнена.
+		Пусть $ \{[a_i, b_i)\}_{i \in \mathbb{N}} $ --- счётная база.
+		Пусть точка $ x $ не совпадает ни с одной из точек $ a_i $.
+		Рассмотрим интервал $ [x, +\infty) $.
+		По предположению он представляется в виде объединения элементов базы $ \{[a_i, b_i)\}_{i \in \mathbb{N}} $.
+		Тогда найдётся $ i $ такое, что $ x \in [a_i, b_i) $.
+		Поскольку $ x \neq a_i $, то множество $ [a_i, x] $ содержится в $ [x, +\infty) $,
+		что не верно. Противоречие показывает, что счётной базы не существует.
+	\end{proof}
+	 
+	\begin{lemma} \label{Lindelof}
+		Пусть $ \{U_\alpha\} $ --- некоторое покрытие топологического пространства $ X $, обладающего счётной базой.
+		Тогда из этого покрытия можно выбрать счётное подпокрытие.
+	\end{lemma}
+	
+	\begin{proof}
+		Пусть $ \{V_i\} $ --- подмножество счётной базы топологии, состоящее из множеств $ V_i $,
+		которые содержатся хотя бы в одном элементе покрытия $ \{U_\alpha\} $.
+		Тогда
+		$$ \bigcup\limits_{\alpha} U_\alpha = \bigcup\limits_{\alpha} \bigcup\limits_{i, V_i \subset U_\alpha} V_i
+		= \bigcup\limits_{i = 1}^{\infty} V_i. $$
+		Для каждого $ V_i $ найдём индекс $ \alpha_i $ такой, что $ V_i \subset U_{\alpha_i} $.
+		Тогда
+		$$ \bigcup\limits_{i = 1}^{\infty} V_i \subset \bigcup\limits_{i = 1}^{\infty} V_{\alpha_i}
+		\subset \bigcup\limits_{\alpha} U_\alpha = \bigcup\limits_{i = 1}^{\infty} V_i. $$
+		Поэтому подмножества $ \{U_{\alpha_i}\} $ образуют покрытие.
+	\end{proof}
+	
+	\subsubsection{Компактность и секвенциальная компактность}
+	
+	Пусть $X$ --- топологическое пространство. Семейство открытых множеств $\{U_i\}_{i\in I}$ называется \defin{покрытием}{cover} множества $A\subseteq X$, если
+	\[
+	A \subseteq \bigcup_{i\in I} U_i.
+	\]
+	
+	Подмножество $K\subseteq X$ называется \defin{компактным}{compact}, если из любого открытого покрытия $K$ можно выделить конечное подпокрытие.
+	
+	Последовательность $(x_n)$ в $X$ имеет \defin{предел}{limit-of-seq} $x\in X$, если для любой окрестности $U$ точки $x$ существует номер $N$ такой, что $n\ge N$ влечёт $x_n\in U$. Последовательность называется \defin{сходящей}{converging-top}, если 
+	она имеет хотя бы один предел.
+	
+	Топологическое пространство называется \defin{секвенциально компактным}{seq-compact}, если любая последовательность имеет сходящуюся подпоследовательность.
+	
+	Точка $ a \in X $ называется \defin{предельной}{limit-point} для множества $ A \subset X $,
+	если всякая окрестность $ a \in U $ пересекается с $ A $: $ U \cap A \neq \varnothing $.
+	
+	\begin{lemma}[Замкнутое подмножество компактного пространства компактно]
+		Пусть $X$ компактно, а $F\subseteq X$ замкнуто. Тогда $F$ компактно.
+	\end{lemma}
+	
+	\begin{proof}
+		Пусть $\{U_i\}$ — открытое покрытие $F$. Тогда $\{U_i\}\cup\{X\setminus F\}$ покрывает всё $X$. Из компактности выделим конечное подпокрытие. Исключая $X\setminus F$, получаем конечное подпокрытие $F$.
+	\end{proof}
+	
+	\begin{lemma}[Образ компакта при непрерывном отображении компактен]
+		Пусть \(X\) и \(Y\) — топологические пространства, \(K\subseteq X\) компактно, и \(f:X\to Y\) непрерывно. Тогда \(f(K)\subseteq Y\) компактно.
+	\end{lemma}
+	
+	\begin{proof}
+		Рассмотрим произвольное открытое покрытие множества \(f(K)\), то есть пусть \(\{V_i\}_{i\in I}\) — семейство открытых множеств в \(Y\) такое, что
+		\[
+		f(K)\subseteq \bigcup_{i\in I} V_i.
+		\]
+		Возьмём прообразы этих множеств относительно \(f\). Для каждого \(i\in I\) множество \(f^{-1}(V_i)\) открыто в \(X\) по определению непрерывности. Поскольку
+		\[
+		K \subseteq f^{-1}\bigl(f(K)\bigr) \subseteq f^{-1}\Bigl(\bigcup_{i\in I} V_i\Bigr) = \bigcup_{i\in I} f^{-1}(V_i),
+		\]
+		семейство \(\{f^{-1}(V_i)\}_{i\in I}\) является открытым покрытием \(K\).
+		
+		По компактности \(K\) существует конечный набор индексов \(i_1,\dots,i_n\) такой, что
+		\[
+		K \subseteq f^{-1}(V_{i_1})\cup\cdots\cup f^{-1}(V_{i_n}).
+		\]
+		Применив \(f\) к обеим частям включения и пользуясь тем, что \(f(f^{-1}(A))\subseteq A\) для любого \(A\subseteq Y\), получаем
+		\[
+		f(K) \subseteq f\bigl(f^{-1}(V_{i_1})\cup\cdots\cup f^{-1}(V_{i_n})\bigr)
+		= f\bigl(f^{-1}(V_{i_1})\bigr)\cup\cdots\cup f\bigl(f^{-1}(V_{i_n})\bigr)
+		\subseteq V_{i_1}\cup\cdots\cup V_{i_n}.
+		\]
+		Таким образом из произвольного открытого покрытия \(f(K)\) извлекается конечное подпокрытие, следовательно \(f(K)\) компактно.
+	\end{proof}
+	
+	\subsubsection{Хаусдорфовы пространства}
+	
+	Топологическое пространство называется \defin{хаусдорфовым}{Hausdorff}, если для любых различных точек $x,y$ существуют непересекающиеся открытые множества $U\ni x$ и $V\ni y$.
+	
+	\begin{lemma}[Единственность предела в хаусдорфовом пространстве]
+		В хаусдорфовом пространстве предел последовательности единственен.
+	\end{lemma}
+	
+	\begin{proof}
+		Пусть $(x_n)$ имеет пределы $x$ и $y$ с $x\neq y$. Тогда существуют открытые множества $U\ni x$ и $V\ni y$ такие, что $U\cap V=\varnothing$. Для достаточно больших $n$ одновременно выполняются $x_n\in U$ и $x_n\in V$, что невозможно.
+	\end{proof}
+	
+	\begin{lemma}[Компактное множество в хаусдорфовом пространстве замкнуто]
+		Если $X$ хаусдорфово и $K\subseteq X$ компактно, то $K$ замкнуто.
+	\end{lemma}
+	
+	\begin{proof}
+		Пусть $x\in X\setminus K$. Для каждого $y\in K$ существуют открытые множества $U_y\ni y$ и $V_y\ni x$ такие, что $U_y\cap V_y=\varnothing$. Множества $U_y$ покрывают $K$. Из компактности найдётся конечное подпокрытие $U_{y_1},\dots,U_{y_n}$. Тогда
+		\[
+		V_{y_1}\cap\dots\cap V_{y_n}
+		\]
+		— окрестность точки $x$, не пересекающаяся с $K$. Следовательно, $X\setminus K$ открыто, значит $K$ замкнуто.
+	\end{proof}
+	
+	\begin{lemma}[Непрерывное отображение в хаусдорфово из компактного замкнуто]
+		Пусть $X$ компактно, $Y$ хаусдорфово, и $f:X\to Y$ непрерывно. Тогда $f$ замкнуто.
+	\end{lemma}
+	
+	\begin{proof}
+		Пусть $F\subseteq X$ замкнуто. По доказанному ранее, $F$ компактно. Тогда $f(F)$ компактно в $Y$. В хаусдорфовом пространстве компактные множества замкнуты, значит $f(F)$ замкнуто.
+	\end{proof}
+	
+	\begin{theorem}[Биективное непрерывное отображение в хаусдорфово из компактного — гомеоморфизм]
+		Пусть $X$ компактно, $Y$ хаусдорфово, и $f:X\to Y$ непрерывно и биективно. Тогда $f$ — гомеоморфизм.
+	\end{theorem}
+	
+	\begin{proof}
+		Ранее мы показали, что $f$ замкнуто. Так как $ f $ биективно, $f^{-1}$ непрерывно, поэтому $ f $ --- гомеоморфизм.
+	\end{proof}
+	
+	\subsubsection{Регулярные и нормальные пространства}
+	
+	Хаусдорфово топологическое пространство называется \defin{регулярным}{regular}, если для любой точки $x$ и замкнутого множества $F$, не содержащего $x$, существуют непересекающиеся открытые множества, содержащие соответственно $x$ и $F$.
+	
+	Хаусдорфово топологическое пространство называется \defin{нормальным}{normal}, если для любых непересекающихся замкнутых множеств существуют непересекающиеся открытые множества, содержащие их.
+	
+	\begin{theorem}[Компактное хаусдорфово пространство нормально]
+		Если $X$ компактно и хаусдорфово, то $X$ нормально.
+	\end{theorem}
+	
+	\begin{proof}
+		Сначала покажем, что такое пространство регулярно. Пусть $x\notin F$, где $F$ замкнуто. Для каждой точки $y\in F$ существуют открытые множества $U_y\ni y$ и $V_y\ni x$ такие, что $U_y\cap V_y=\varnothing$. Множества $U_y$ покрывают $F$, и из компактности выделяется конечное подпокрытие $U_{y_1},\dots,U_{y_n}$. Тогда
+		\[
+		V:=V_{y_1}\cap\dots\cap V_{y_n}
+		\]
+		— открытая окрестность точки $x$, не пересекающаяся с $F$, и подходящее $U:=U_{y_1}\cup\dots\cup U_{y_n}$ содержит $F$. Значит, $X$ регулярно.
+		
+		Теперь докажем нормальность. Пусть $A$ и $B$ — два замкнутых непересекающихся множества. Для каждой точки $a\in A$ применим регулярность к точке $a$ и множеству $B$. Получаем открытые множества $U_a\ni a$ и $V_a\supseteq B$ такие, что $U_a\cap V_a=\varnothing$. Множества $U_a$ покрывают $A$, и из компактности имеем конечное подпокрытие $U_{a_1},\dots,U_{a_n}$. Тогда множества
+		\[
+		U := U_{a_1}\cup\dots\cup U_{a_n}, \qquad V := V_{a_1}\cap\dots\cap V_{a_n}
+		\]
+		открыты, содержат $A$ и $B$ соответственно и не пересекаются, поскольку каждая пара $U_{a_k}$ и $V_{a_k}$ не пересекается.
+		
+		Следовательно, $X$ нормально.
+	\end{proof}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	\section{Метрические пространства}
+	
+	Пусть $ X $ --- некоторое множество.
+	Отображение $ d \colon X \times X \to \mathbb{R} $, удовлетворяющее аксиомам ниже, 
+	называется метрикой на множестве $ X $:
+	\begin{enumerate}
+		\item $ \forall x, y \in X d(x, y) \geqslant 0 $;
+		\item $ \forall x, y \in X d(x, y) = 0 \Leftrightarrow x = y $;
+		\item $ \forall x, y \in X d(x, y) = d(y, x) $;
+		\item $ \forall x, y, z \in X d(x, z) \leqslant d(x, y) + d(y, z) $.
+	\end{enumerate}
+	Пара $ (X, d) $ называется \defin{метрическим пространством}{metric-space}.
+	Если это не вызывает разночтений, то метрическое пространство будет обозначаться также,
+	как подлежащее множество $ X $.
+	
+	\defin{Открытым шаром}{open-ball} в метрическом пространстве $ X $ с центром в точке $ x $ и радиусом $ r $ 
+	называется множество $ B(x, r) = \defineset{y \in X}{d(x, y) < r} $.
+	Подмножество $ U \subset X $ в метрическом пространстве называется \defin{открытым}{metric-open}, 
+	если для всякой точки $ a \in U $ найдётся шар $ B(a, r_a) \subset U $.
+	Следующее предложение (доказательство которого мы оставляем в качестве упражнения) оправдывает такое название.
+	
+	\begin{proposition}
+		Открытые подмножества метрического пространства образую топологию на множестве $ X $.
+		Открытые шары образуют базу этой топологии.
+	\end{proposition}
+	
+	\defin{Открытым шаром}{closed-ball} в метрическом пространстве $ X $ с центром в точке $ x $ и радиусом $ r $ 
+	называется множество $ B[x, r] = \defineset{y \in X}{d(x, y) \leqslant r} $.
+	Замкнутые шары являются замкнутыми подмножествами в метрическом пространстве, 
+	но не всегда являются замыканиями соответствующих открытых шаров.
+	
+	Мы будем говорить, что такая топология на множестве $ X $ индуцирована метрикой $ d $.
+	Далее, мы будем свободно пользоваться топологическими определениями, применительно к метрическим пространствам,
+	подразумевая, что на них задана индуцированная метрикой топология.
+	
+	Пусть $ \mathbb{R}^n $ --- пространство кортежей вещественных чисел длины $ n $.
+	Мы зададим на $ \mathbb{R}^n $ семейство метрик, которые будут широко использоваться в будущем
+	Пусть $ x = (x_1, \ldots, x_n), y = (y_1, \ldots, y_n) \in \mathbb{R}^n $ и $ 1 \leqslant p $. 
+	Положим $ d_p(x, y) = \left(\sum\limits_{i = 1}^{n} (x_i - y_i)^p\right)^{\tfrac{1}{p}} $
+	и $ d_\infty(x, y) = \max\limits_{i = 1\ldots n} |x_i - y_i| $.
+	Тот факт, что определённые функции являются метриками следует из неравенства Минковского (для $ 1 \leqslant p < \infty $)
+	или проверяется непосредственно.
+	
+	\begin{proposition}
+		Метрическое пространство хаусдорфово.
+	\end{proposition}
+	
+	\begin{proof}
+		Пусть $ x, y \in X $ --- две различные точки. Положим $ s = d(x, y) $
+		и рассмотрим шары $ B(x, \tfrac{s}{2}), B(y, \tfrac{s}{2}) $.
+		Если бы имелась точка $ z \in B(x, \tfrac{s}{2}) \cap B(y, \tfrac{s}{2}) $,
+		то по неравенству треугольника для неё было бы выполнено
+		$$ s = d(x, y) \leqslant d(x, z) + d(z, y) < \tfrac{s}{2} + \tfrac{s}{2} = s, $$
+		что приводит к противоречию.
+		Поэтому построенные два шара являются открытым непересекающимися окрестностями точек $ x $ и $ y $.
+	\end{proof}
+	
+	\subsection{Непрерывные отображения}
+	
+	Пусть $(X,d_X)$ и $(Y,d_Y)$ --- метрические пространства, $f:X \to Y$.
+	
+	Будем говорить, что отображение $f$ \defin{непрерывно в точке}{continuous-at-point} $x_0 \in X$ означает, что для любого $\varepsilon > 0$ существует $\delta > 0$ такое, что для всех $x \in X$ выполняется
+	\[
+	d_X(x,x_0) < \delta \implies d_Y(f(x),f(x_0)) < \varepsilon.
+	\]
+	
+	Отображения $f$ из метрического пространства $(X, d_X)$ в пространство $ (Y, d_Y) $ называется \defin{непрерывным}{continuous-metric}, если $f$ непрерывно в каждой точке $x \in X$.
+	
+	\begin{theorem}[Эквивалентность с непрерывностью в индуцированных топологиях]
+		Пусть $\mathcal{T}_X$ и $\mathcal{T}_Y$ --- индуцированные топологии на метрических пространствах$(X,d_X)$ и $(Y,d_Y)$. Тогда следующие условия эквивалентны:
+		\begin{enumerate}
+			\item $f$ непрерывно в смысле метрик;
+			\item $f$ непрерывно как отображение топологических пространств $(X,\mathcal{T}_X) \to (Y,\mathcal{T}_Y)$.
+		\end{enumerate}
+	\end{theorem}
+	
+	\begin{proof}
+		Сначала покажем, что непрерывность в смысле метрик влечёт непрерывность в топологическом смысле. Пусть $V \subseteq Y$ открыто в $\mathcal{T}_Y$. Тогда для любого $y_0 \in V$ существует $\varepsilon > 0$, такое что $B_\varepsilon(y_0) \subseteq V$. Если $x_0 \in f^{-1}(V)$, то $y_0 = f(x_0)$, и по непрерывности в смысле метрик существует $\delta > 0$, такое что
+		\[
+		d_X(x,x_0) < \delta \implies d_Y(f(x),f(x_0)) < \varepsilon,
+		\]
+		т.е. $B_\delta(x_0) \subseteq f^{-1}(V)$. Следовательно, $f^{-1}(V)$ открыто в $\mathcal{T}_X$.
+		
+		Обратно, пусть $f$ непрерывно как отображение топологических пространств. Для любого $x_0 \in X$ и любого $\varepsilon > 0$ рассмотрим открытый шар $B_\varepsilon(f(x_0)) \subseteq Y$. По топологической непрерывности $f^{-1}(B_\varepsilon(f(x_0)))$ --- открыто в $X$ и содержит $x_0$. Значит, существует $\delta > 0$, такое что $B_\delta(x_0) \subseteq f^{-1}(B_\varepsilon(f(x_0)))$, что и даёт метрическую непрерывность в точке $x_0$.
+		
+		Поскольку непрерывность на множестве эквивалентна непрерывности в каждой точке, получаем эквивалентность понятий.
+	\end{proof}
+	
+	\subsection{Важные примеры непрерывных отображений}
+	
+	Отображение \(f:X\to Y\) называется \defin{равномерно непрерывным}{uniformly-continuous}, если
+	для любого $ \varepsilon > 0 $ существует число $ \delta  > 0 $ такое, что для любых \(x,y\in X\)
+	\[
+	d_X(x, y) < \delta \Longrightarrow d_Y(f(x),f(y)) < \varepsilon.
+	\]
+	
+	Отображение \(f:X\to Y\) называется \defin{\(1\)-липшицевым}{Lipschitz}, если существует константа $ C  > 0 $ такая, что для любых \(x,y\in X\)
+	\[
+	d_Y\bigl(f(x),f(y)\bigr)\leqslant C \cdot d_X(x,y).
+	\]
+	
+	Липшицево отображение \(f:X\to Y\) называется \defin{сжимающим}{contracting} отображением (или сокращением, contraction), если существует константа \(c\) такая, что \(0\leqslant c<1\) и для любых \(x,y\in X\)
+	\[
+	d_Y\bigl(f(x),f(y)\bigr)\leqslant c\,d_X(x,y).
+	\]
+	
+	Отображение \(f:X\to Y\) называется \defin{изометрическим вложением}{isometric-embedding} (или изометрией на образ), если для любых \(x,y\in X\)
+	\[
+	d_Y\bigl(f(x),f(y)\bigr)=d_X(x,y).
+	\]
+	Из определения метрики следует, что $ f $ инъективно. Действительно, пусть $ f(x) = f(y) $. Тогда $ d(x, y) = d(f(x), f(y)) = 0 $, откуда $ x = y $.
+	
+	\begin{lemma}[равномерная непрерывность влечёт непрерывность]
+		Пусть \(f:X\to Y\) — \(1\)-липшицево отображение между метрическими пространствами. Тогда \(f\) непрерывно в каждой точке \(x_0\in X\), и, значит, непрерывно на всём \(X\).
+	\end{lemma}
+	
+	\begin{proof}
+		При фиксированном $ x_0 $ из определения равномерной непрерывности получаем, 
+		что для всякого $ \varepsilon > 0 $ найдётся такое $ \delta > 0 $, что для всех $ y \in X $
+		выполнено
+		\[
+		d_X(x_0, y) < \delta \Longrightarrow d_Y(f(x_0),f(y)) < \varepsilon.
+		\]
+		Следовательно, равномерно непрерывное отображение непрерывно в точке $ x_0 $. 
+		Поскольку \(x_0\) была произвольной, \(f\) непрерывно на всём \(X\).
+	\end{proof}
+	
+	\begin{corollary}
+		$ 1 $-липшицевы отображения равномерно непрерывны и, следовательно, непрерывны.
+	\end{corollary}
+	
+	\begin{proof}
+		Пусть $ C $ --- константа из определения $ 1 $-липшицева отображения. Тогда в качестве $ \delta $ следует взять $ \tfrac{\varphi}{C} $. Так как равномерно непрерывные отображения непрерывны, то и $ 1 $-липшицевы отображения непрерывны.
+	\end{proof}
+	
+	\begin{corollary}
+		Сжимающие отображения и изометрические вложения непрерывны. Биективное изометрическое вложение является гомеоморфизмом.
+	\end{corollary}
+	
+	\begin{proof}
+		Первое утверждение верно так, как сжимающие отображения и изометрические вложения являются частными случаями 1-липшицевых отображений. 
+		
+		Если изометрическое вложение биективно, то обратное к нему отображение множеств также является изометрическим вложением. Так как оба отображения непрерывны и взаимно обратны, то они являются гомеоморфизмами.
+	\end{proof}
+	
+	\subsection{Ограниченные подмножества}
+	
+	Множество $A \subseteq X$ называется \defin{ограниченным}{bounded-subset}, если существует $x_0 \in X$ и $R > 0$ такие, что $A \subseteq B_R(x_0)$, где $B_R(x_0) = \{x \in X \mid d(x,x_0) < R\}$.
+	
+	\subsection{Последовательности в метрических пространствах}
+	
+	Последовательность $(x_n)_{n\in\mathbb{N}}$ в $X$ называется \defin{сходящейся}{converging} к $x \in X$, если 
+	\[
+	\lim_{n\to\infty} d(x_n,x) = 0.
+	\]
+	В этом случае будем писать $ \lim\limits_{n \to +\infty} x_n = x $.
+	
+	Последовательность $(x_n)_{n\in\mathbb{N}}$ называется \defin{фундаментальной}{fundamental} (или \defin{последовательностью Коши}{Cauchy-seq}), если для любого $\varepsilon > 0$ существует $N \in \mathbb{N}$ такое, что для всех $m,n \ge N$ выполняется
+	\[
+	d(x_m,x_n) < \varepsilon.
+	\]
+	
+	\begin{proposition}[Сходящаяся последовательность фундаментальна]
+		Если $(x_n)$ сходится к $x \in X$, то $(x_n)$ фундаментальна.
+	\end{proposition}
+	
+	\begin{proof}
+		Пусть $(x_n) \to x$. Для данного $\varepsilon > 0$ существует $N$ такое, что для всех $n \ge N$ выполняется $d(x_n,x) < \varepsilon/2$. Тогда для всех $m,n \ge N$ имеем
+		\[
+		d(x_m,x_n) \leqslant d(x_m,x) + d(x_n,x) < \varepsilon/2 + \varepsilon/2 = \varepsilon.
+		\]
+		Следовательно, $(x_n)$ фундаментальна.
+	\end{proof}
+	
+	
+	\begin{proposition}
+		Члены фундаментальной последовательности образует ограниченное множество.
+	\end{proposition}
+	
+	\begin{proof}
+		Пусть для любых $ n, m \geqslant N $ выполнено $ d(x_n, x_m) < 1 $.
+		Положим $ s = \max\limits_{i \leqslant N} (d(x_1, x_j)) + 1 $.
+		Тогда $ x_n $ лежит в шаре $ B(x_1, s) $ для всякого $ n $.
+	\end{proof}
+	
+	\begin{proposition}
+		Всякая подпоследовательность сходящейся подпоследовательности сходится к тому же пределу.
+		Если фундаментальная последовательность обладает сходящейся подпоследовательностью, 
+		то она сама сходится к тому же пределу.
+	\end{proposition}
+	
+	\begin{lemma}[Характеризация всюду плотных подмножеств через сходящиеся последовательности]
+		Пусть $ U \subset X $ --- подмножество в метрическом пространстве. Тогда $ U $ всюду плотно тогда и только тогда,
+		когда всякая точка $ x \in X $
+		является пределом некоторой последовательности $ (u_k) $ элементов $ U $.
+ 	\end{lemma}
+ 	
+ 	\begin{proof}
+ 		Пусть $ U $ всюду плотно и $ x \in X $ --- некоторая точка.
+ 		Если $ x \in U $, то в качестве сходящейся последовательности 
+ 		можно взять постоянную последовательность $ (x_k) $ с $ x_k = x $. 
+ 		В противном случае для всякого шара $ B(x, \tfrac{1}{n}) $ найдём точку $ u_n \in U \cap B(x, \tfrac{1}{n}) $
+ 		(это множество не пусто, так как $ U $ всюду плотно).
+ 		Последовательность $ (u_k) $ по построению сходится к $ x $.
+ 		
+ 		Пусть теперь всякая точка из $ X $ является пределом некоторой последовательности из $ U $.
+ 		Пусть $ V \subset X $ --- открытое подмножество и $ x \in V $ --- некоторая точка.
+ 		Тогда существует $ \varepsilon $ такое, что $ B(x, \varepsilon) \subset V $.
+ 		Пусть последовательность $ (u_k) $ сходится к $ x $. Тогда начиная с некоторого $ n > N $
+ 		точки $ u_k $ будут лежать в шаре $ B(x, \varepsilon) $. Следовательно, $ V $ пересекается с $ U $.
+ 	\end{proof}
+ 	
+ 	\begin{lemma}[Характеризация всюду плотных подмножеств через сходящиеся последовательности]
+ 		Пусть $ Z \subset X $ --- подмножество. Тогда $ Z $ замкнуто тогда и только тогда, когда
+ 		для всякой сходящейся последовательности $ (z_n) $
+ 		элементов $ Z $ предел этой последовательности лежит в $ Z $.
+ 	\end{lemma}
+ 	
+ 	\begin{proof}
+ 		Пусть $ Z $ замкнуто и предположим, что предел последовательности элементов $ Z $ не лежит в $ Z $.
+ 		Пусть $ z $ --- предел последовательности. Если $ z \in X \setminus Z $,
+ 		то существует шар $ B(z, \varepsilon) \subset X \setminus Z $, не пересекающийся с $ Z $.
+ 		
+ 		Поскольку последовательность $ (z_n) $ сходится к $ z $, то в шаре $ B(z, \varepsilon) $ найдётся точка из из последовательности. Тогда шар $ B(z, \varepsilon) $ имеет не менее одной точки пересечения с $ Z $,
+ 		противоречие.
+ 		
+ 		Пусть теперь передел всякой сходящей последовательности элементов $ Z $ лежит в $ Z $.
+ 		Пусть $ x \notin Z $. Рассмотрим последовательность шаров $ B(x, \tfrac{1}{n}) $.
+ 		Предположим, что всякий шар имеет точку пересечения $ z_n $ с $ Z $.
+ 		Тогда последовательность $ (z_n) $ сходится к $ x $. Получаем противоречие с предположением
+ 		о том, что предел последовательности элементов $ Z $ лежит в $ Z $.
+ 		Поэтому для некоторого $ n $ выполнено $ B(x, \tfrac{1}{n}) \cap Z = \varnothing $
+ 		и $ Z $ замкнуто.
+ 	\end{proof}
+	
+	\begin{lemma}
+		\begin{enumerate}
+			\item Образ сходящейся последовательности под действием непрерывного отображения
+			является сходящейся последовательностью, причём предел последовательности переходит в предел образа.
+			\item Образ фундаментальной последовательности под действием {\color{blue} равномерно} непрерывного отображения
+			является фундаментальной последовательностью.
+		\end{enumerate}
+		
+	\end{lemma}
+	
+	\begin{proof}
+		Пусть $ f \colon (X, d_X) \to (Y, d_Y) $ --- непрерывное отображение.
+		Пусть последовательность $ (x_n) $ имеет предел $ x $.
+		Фиксируем $ \varepsilon > 0 $. По определению непрерывного отображения существует $ \delta > 0 $
+		такое, что для точки $ x_n $  с $ d_X(x_n, x) < \delta $ выполнено $ d_Y(f(x_n), f(x)) < \varepsilon $.
+		Поскольку последовательность сходится к $ x $, то для некоторого натурального $ N $ и любого $ n > N $
+		выполнено $ d_X(x_n, x) < \delta $. Следовательно, для достаточно больших $ n $ верно
+		$ d_Y(f(x_n), f(x)) < \varepsilon $ и образ последовательности сходится к образу предельной точки.
+		
+		Пусть теперь $ f $ --- равномерно непрерывно и имеется последовательность Коши $ (x_n) $.
+		Фиксируем $ \varepsilon > 0 $. По определению непрерывного отображения существует $ \delta > 0 $
+		такое, что для точек $ x_n, x_m $  с $ d_X(x_n, x_m) < \delta $ выполнено $ d_Y(f(x_n), f(x_m)) < \varepsilon $.
+		Поскольку последовательность фундаментальна, то для некоторого натурального $ N $ и любых $ n,m > N $
+		выполнено $ d_X(x_n, x_m) < \delta $. Следовательно, для больших $ n, m > N $ верно
+		$ d_Y(f(x_n), f(x_m)) < \varepsilon $ и образ последовательности фундаментален.
+	\end{proof}
+	
+	\begin{corollary}
+		Если два непрерывных отображения совпадают на всюду плотном подмножестве метрического пространства,
+		то они совпадают.
+	\end{corollary}
+	
+	\begin{proof}
+		Пусть $ f, f' \colon X \to Y $ --- отображения из условия и они совпадают на всюду плотном подмножестве $ U \subset X $.
+  		Пусть $ x $ --- точка не лежащая во всюду плотном подмножестве. 
+		Тогда существует последовательность $ (u_k) $ элементов этого подмножества, сходящаяся к $ x $.
+		Следовательно, $ f(x) = \lim f(u_k) = \lim f'(u_k) = f'(x) $.
+	\end{proof}
+	
+	\subsection{Полные метрические пространства и пополнение}
+	
+	Метрическое пространство $(X,d)$ называется \defin{полным}{complete}, если любая фундаментальная последовательность в $X$ сходится к элементу $X$.
+	
+	Пример неполного метрического пространства: $(\mathbb{Q}, |\cdot|)$ с обычной метрикой на $\mathbb{Q}$. Например, последовательность рациональных приближений $\sqrt{2}$ является фундаментальной, но не сходится в $\mathbb{Q}$.
+	
+	\begin{proposition} \label{closed in complete}
+		Подмножество полного метрического пространства замкнуто тогда и только тогда, когда оно является полным метрическим подпространством.
+	\end{proposition}
+	
+	\begin{proof}
+		Пусть $ Z \subset X $ замкнуто и $ X $ полно. Пусть $ (z_n) $ --- фундаментальная последовательность в $ Z $.
+		Она имеет предел $ x $ в $ X $ по определению полноты метрического пространства.
+		Так как последовательность $ (z_n) $ сходится, а $ Z $ замкнуто, то она сходится к элементу $ Z $.
+		Таким образом, всякая фундаментальная последовательность в $ Z $ имеет предел.
+		
+		Пусть теперь $ Z \subset X $ полно. Рассмотри сходящуюся последовательность в $ Z $. 
+		Она фундаментальна и поэтому имеет предел в $ Z $.
+		Тогда $ Z $ замкнуто по лемме о характеризации замкнутых подмножеств в терминах сходящихся последовательностей.
+	\end{proof}
+	
+	\defin{Пополнение}{completion} метрического пространства $(X,d)$ --- это полное метрическое пространство $(\hat X, \hat d)$ вместе с изометрическим вложением $i:X \to \hat X$, такое что $i(X)$ плотно в $\hat X$.
+	
+	\begin{theorem}[Существование пополнения]
+		Для любого метрического пространства $(X,d)$ существует полное метрическое пространство $(\hat X, \hat d)$ и изометрическое вложение
+		\[
+		i:X \to \hat X
+		\]
+		такое, что $i(X)$ плотно в $\hat X$.
+	\end{theorem}
+	
+	\begin{proof}
+		Рассмотрим множество всех фундаментальных последовательностей в $X$. Введём отношение эквивалентности $(x_n) \sim (y_n)$, если
+			\[
+			\lim_{n\to\infty} d(x_n,y_n) = 0.
+			\]
+		Определим пополнение как фактор-множество по этому отношению:
+			\[
+			\hat X := \{[(x_n)] \mid (x_n) \text{ фундаментальная последовательность в } X\}.
+			\]
+		Определим метрику на $\hat X$:
+			\[
+			\hat d([(x_n)],[(y_n)]) := \lim_{n\to\infty} d(x_n,y_n).
+			\]
+			
+		Убедимся, что построенная функция $ \hat{d} $ корректна и удовлетворяет аксиомам метрики.
+		Пусть $ (x_n) $ и $ (y_n) $ --- фундаментальные последовательности.	
+		Фиксируем $ \varepsilon > 0 $. Пусть $ N $ таково, что для любых $ n, m > N $ выполнено
+		$$ d(x_n, x_m), d(y_n, y_m) < \varepsilon. $$
+		Тогда для $ n, m > N $ выполнено
+		$$ d(x_n, y_n) < d(x_n, x_m) + d(x_m, y_m) + d(y_m + y_n) < 2\varepsilon + d(x_m, y_m). $$
+		Тогда $ |d(x_n, y_n) - d(x_m, y_m)| < 2\varepsilon $ и предел в определении $ \hat d $ существует.
+		Поскольку все члены последовательности $ d(x_n, y_n) $ неотрицательны, то таково и значение $ \hat d([(x_n)], [(y_n)]) $.
+		Если $ \hat d([(x_n)], [(y_n)]) = 0 $, то $ \lim_{n\to\infty} d(x_n,y_n) = 0 $ и по построению $ \hat X $
+		имеем $ [(x_n)] = [(y_n)] $.
+		Симметричность и неравенство треугольника немедленно выводятся из соответствующих равенств и неравенств для членов последовательности.
+		
+			
+		Определим вложение $i:X \to \hat X$:
+			\[
+			i(x) := [(x,x,x,\dots)].
+			\]
+		Оно изометрично, так как $\hat d(i(x),i(y)) = \lim d(x,y) = d(x,y)$.
+		
+		Пусть $([(x_n^{(k)})])_{k\in\mathbb{N}}$ — фундаментальная последовательность в $\hat X$.
+		Для каждой пары $ k, m $ найдётся такое число $ N(k, m) $, что для $ n > N(k, m) $
+		$$ d(x_n^{(k)}, x_n^{(m)}) < \tfrac{1}{l} + \tfrac{1}{m}. $$
+		Каждая последовательность $ (x_n^{(k)}) $ для фиксированного $ k $ сама является фундаментальной,
+		поэтому найдётся $ n_k $ такое, что для любого $ n > n_k $ выполнено
+		$$ d(x_{n}^{(k)}, x_{n_k}^{(k)}) < \tfrac{1}{k}. $$
+		Положим $ y_k = x_{n_k}^{(k)} $.
+		Покажем, что эта последовательность является фундаментальной в $X$.
+		Действительно, для $ p > n_k, n_m, N(k, m) $ получаем
+		$$ d(x_{n_k}^{(k)}, x_{n_m}^{(m)}) \leqslant
+		d(x_{n_k}^{(k)}, x_{p}^{(k)}) + d(x_{p}^{(k)}, x_{p}^{(m)}) + d(x_{p}^{(m)}, x_{n_m}^{(m)}) < \tfrac{2}{k} + \tfrac{2}{m}. $$
+		Тогда для любого $ \varepsilon $ найдётся достаточно большое $ K $ такое, что для $ k, m > K $
+		выполнено
+		$$ d(x_{n_k}^{(k)}, x_{n_m}^{(m)}) < \varepsilon. $$
+		Теперь проверим, что класс $ [(y_{n_k}^{(k)})] $ является пределом последовательности $([(x_n^{(k)})])_{k\in\mathbb{N}}$.
+		Имеем
+		$$ \hat d([(x_{n_k}^{(k)})], [(x_k^{(m)})])
+		= \lim\limits_{k \to +\infty} d(x_{n_k}^{(k)}, x_{k}^{(m)})
+		\leqslant \lim\limits_{k \to +\infty} 
+		\left( d(x_{n_k}^{(k)}, x_{n_m}^{(m)}) + d(x_{n_m}^{(m)}, x_{k}^{(m)}) \right) = $$  $$
+		= \lim\limits_{k \to +\infty} d(x_{n_k}^{(k)}, x_{n_m}^{(m)})
+		+ \lim\limits_{k \to +\infty} d(x_{n_m}^{(m)}, x_{k}^{(m)}). $$
+		Фиксируем $ \varepsilon $.
+		Пусть $ m $ таково, что $ \tfrac{1}{m} < \varepsilon $ и для $ k > m $ выполнено $ d(x_{n_k}^{(k)}, x_{n_m}^{(m)}) < \varepsilon $.
+		Тогда для $ k > n_m, m $ выполнено $ d(x_{n_m}^{(m)}, x_{k}^{(m)}) < \tfrac{1}{m} < \varepsilon $.
+		Тогда предел выше не превосходит $ 2\varepsilon $ и,следовательно, равен нулю.
+					
+		Проверим плотность образа вложения $ i $. 
+		Пусть $ [(x_n)] \in \hat X $ --- фундаментальная последовательность.
+		Покажем, что она является пределом последовательности $ ([(i(x_k))]) $.
+		Фиксируем $ \varepsilon > 0 $.
+		Так как исходная последовательность фундаментальна, то найдётся такое $ N $, что для всякого $ n > N $
+		выполнено $ d(x_n, X_N) < \varepsilon $.
+		Тогда $ \hat d([(x_n)], ([(i(x_N))])) = \lim\limits_{n \to +\infty} d(x_n, x_N) < \varepsilon $.
+		
+	\end{proof}
+	
+	\begin{theorem}[Функториальность пополнения]
+		Пусть $f \colon (X, d_X) \to (Y, d_Y) $ --- равномерно непрерывное отображение между метрическими пространствами
+		и $ (\hat X, \hat d_X), (\hat Y, \hat d_Y) $. Тогда существует единственное равномерно непрерывное отображение 
+		$ \hat f \colon (\hat X, \hat d_X) \to (\hat Y, \hat d_Y) $,
+		замыкающее коммутативную диаграмму 
+		$$
+		\begin{tikzcd}
+			X \ar{d}{i_X} \ar{r}{f} & Y \ar{d}{i_Y}  \\
+			\hat X \ar{r}{\hat f} & \hat Y.
+		\end{tikzcd}
+		$$
+		Если $ f $ являлось изометрическим вложением, то таково и $ \hat f $.
+ 	\end{theorem}
+	
+	\begin{proof}
+		Для фундаментальной последовательности $(x_n)$ в $X$ рассмотрим последовательность $(f(x_n))$ в $Y$. Она фундаментальна, так как $f$ равномерно непрерывно. Положим
+		\[
+		\hat f([(x_n)]) := [(f(x_n))].
+		\]
+
+		Проверим, что значение $ f $ не зависит от выбора представителя класса эквивалентности.
+		Пусть $(x_n)\sim (y_n)$. Фиксируем $ \varepsilon > 0 $.
+		Пусть для точек $ x, y \in X $ с $ d_X(x, y) < \delta $ выполнено $ d_Y(f(x), f(y)) < \varepsilon $.
+		 Для некоторого $ N $ и для любых $ n > N $
+		выполнено $ d_X(x_n, y_n) < \delta $. Тогда для $ n > N $ справедливо
+		$ d_Y(f(x_n),f(y_n)) < \varepsilon. $ Следовательно, $ [(f(x_n))] \sim [(f(y_n))] $.
+		
+		Докажем, что $ f $ равномерно непрерывно. Пусть $ \delta $ и $ \varepsilon $ заданы, как в предыдущем абзаце. 
+		Пусть для двух точек $[(x_n)], [(y_n)] \in \hat X $
+		верно, что $ \hat d_X([(x_n)], [(y_n)]) < \delta $.
+		Тогда начиная с некоторого $ n > N $ выполнено
+		$$ d_X(x_n, y_n) < \delta. $$ 
+		По равномерной непрерывности имеем $ d_Y(f(x_n), f(y_n)) < \varepsilon $.
+		Тогда $$ \hat d_Y([(f(x_n))], [(f(y_n))]) < \varepsilon. $$
+		
+		По построению $ \hat f $ замыкает требуемую диаграмму.
+		
+		Пусть теперь $ \hat f' $ --- ещё одно равномерно непрерывное отображение, замыкающее диаграмму.
+		Тогда $ \hat f' $ и $ \hat f $ совпадают на образе $ i_X(X) $.
+		Поскольку $ i(X) $ плотно в $ \hat X $, то $ \hat f $ и $ \hat f' $ совпадают.
+		
+		Если $ f $ являлось изометрическим вложением,
+		то $$ \hat d_Y([(f(x_n))], [(f(y_n))]) = \lim\limits_{n \to +\infty} d_Y(f(x_n), f(y_n))
+		= \lim\limits_{n \to +\infty} d_X((x_n, y_n) = \hat d_X([(x_n)], [(y_n)]). $$
+	\end{proof}
+	
+	Достаточно требовать в теореме, чтобы отображение $ f $ переводило фундаментальные последовательности 
+	в фундаментальные (класс таких отображений в общем случае шире, чем класс класс равномерно непрерывных отображений).
+	
+	\begin{corollary}[Единственность пополнения]
+		Пусть $ (X, d) $ --- метрическое пространство и $ (\hat X, \hat d, i) $ и $ (\hat X', \hat d', i') $
+		--- два его пополнения.
+		Тогда существует единственный изометрический изоморфизм $f \colon \hat (\hat X, \hat d) \to (\hat X', \hat d')$ 
+		такой, что $ f \circ i = i' $:
+		$$
+		\begin{tikzcd} 
+			& X \ar{dl}[above]{i} \ar{dr}{i'} &  \\
+			\hat X \ar{rr}{f} & & \hat X'.
+		\end{tikzcd}
+		$$
+	\end{corollary}
+	
+	\begin{proof}
+		
+		Рассмотрим диаграмму
+		$$
+		\begin{tikzcd}
+			X \ar{d}{i_X} \ar{r}{id_X} & X \ar{d}{i_X'} \ar{r}{id_X} & X \ar{d}{i_X}  \\
+			\hat X \ar{r}{\hat f} & \hat X' \ar{r}{\hat g} & \hat X.
+		\end{tikzcd}
+		$$
+		Отображения $ f $ и $ g $ здесь определены единственным образом по теореме о функториальности.
+		Композиция $ \hat g \circ \hat f $ по этой же теореме является единственным отображением, замыкающим диаграмму
+		$$
+		\begin{tikzcd}
+			X \ar{d}{i_X} \ar{r}{id_X} & X \ar{d}{i_X}  \\
+			\hat X \ar{r}{\hat g \circ \hat f} & \hat X.
+		\end{tikzcd}
+		$$
+		Поскольку $ id_{\hat X} $ замыкает диаграмму, то $ \hat g \circ \hat f = id_{\hat X} $.
+		Аналогично, $ \hat f \circ \hat g = id_{\hat X'} $.
+		Следовательно, $ \hat f $ и $ \hat g $ --- единственные взаимно обратные равномерное непрерывные отображения.
+		Поскольку $ id_X $ является изометрическим вложением, то таковые и $ f $ и $ g $.
+		Следовательно, $ f $ и $ g $ являются изометрическими изоморфизмами.
+	\end{proof}
+	
+	\subsection{Теорема о вложенных шарах}
+	
+	\begin{theorem} \label{closed balls sequence}
+		Метрическое пространство $ M $ полно тогда и только тогда, когда для всякой последовательности вложенных
+		замкнутых шаров
+		$ B[x_1, r_1] \supset B[x_2, r_2] \supset \ldots $ с $ \lim\limits_{n \to +\infty} r_n = 0 $
+		их пересечение непусто. Если пересечение не пусто, то оно состоит из единственной точки. 
+	\end{theorem}
+	
+	\begin{proof}
+		Пусть пространство $ M $ полно. Рассмотрим последовательность точек $ (x_n) $. Так как радиусы шаров стремятся к 0,
+		а шары вложены, то эта последовательность фундаментальна. Поскольку $ M $ полно, то у этой последовательности существует
+		предел $ x $. Члены последовательности $ (x_n) $ начиная с $ N $ лежат в замкнутом шаре $ B[x_N, r_N] $,
+		поэтому  и её предел $ x $ тоже лежит в нём. Тогда $$ x \in \bigcap\limits_{n = 1}^{\infty} B[x_n, r_n]. $$
+		
+		Если пересечение не пусто, то всякая его точка является пределом последовательности $ (x_n) $ (опять же, так как радиусы шаров стремятся к нулю). Метрическое пространство хаусдорфово, поэтому предел единственен и пересечение состоит из одной точки.
+		
+		Пусть теперь утверждение о шарах верно. Пусть $ (x_n) $ --- фундаментальная последовательность.
+		Тогда для каждого $ k $ найдётся такое $ N_k $, что для любых $ n, m \geqslant N $ выполнено $ d(x_n, x_m) < \tfrac{1}{2^k} $.
+		Можно считать, что последовательность $ (N_k) $ возрастает.
+		Рассмотрим последовательность шаров $ B[x_{N_k}, \tfrac{1}{2^{k - 1}}] $.
+		Тогда $ B[x_{N_k}, \tfrac{1}{2^{k - 1}}] \supset B[x_{N_{k + 1}}, \tfrac{1}{2^{k}}] $.
+		Действительно, для $ z \in B[x_{N_{k + 1}}, \tfrac{1}{2^{k}}] $
+		имеем $$ d(z, x_{N_k}) \leqslant d(z, x_{N_{k + 1}}) + d(x_{N_{k + 1}}, x_{N_k}) \leqslant \tfrac{1}{2^k} + \tfrac{1}{2^k}
+		= \tfrac{1}{2^{k - 1}}. $$
+	\end{proof}
+	
+	\subsection{Теорема Бэра}
+	
+	В этом разделе мы докажем весьма полезный для построения различных примеров и контрпримеров факт.
+	
+	\begin{theorem} \label{Baire}
+		Пусть $ (X, d) $ --- полное метрическое пространство. Тогда $ X $ не может быть представлено в виде не более,
+		чем счётного объединения нигде не плотных подмножеств.
+	\end{theorem}
+	
+	\begin{proof}
+		Докажем, что если такое представление имеется, то в $ X $ существует фундаментальная последовательность, 
+		не имеющая предела.
+		
+		Пусть $ X = \bigcup\limits_{i = 1}^{+\infty} Z_i $, где $ Z_i $ нигде не плотно.
+		Выберем произвольный шар $ B(x_0, \varepsilon_0) \subset X $. Так как $ Z_1 $ нигде не плотно,
+		то найдётся открытое подмножество (можем считать, что это шар) 
+		$ B(x_1, \varepsilon_1) \subset \overline{B(x_1, \varepsilon_1)} \subset B(x_0, \varepsilon_0) \setminus Z_1 $, 
+		причём можно считать, что $ \varepsilon_1 < \tfrac{\varepsilon_0}{2} $.
+		Продолжим строить последовательность шаров $ B(x_n, \varepsilon_n) $
+		так, что $ \varepsilon_n < \tfrac{\varepsilon_0}{2^n} $.
+		Тогда последовательность $ (x_n) $ является фундаментальной.
+		Если бы последовательность $ (x_n) $ имела предел, то он бы лежал в пересечении 
+		$$ \bigcap\limits_{i = 1}^{+\infty} \overline{B(x_n ,\varepsilon_n)}, $$
+		так как начиная с номера $ N $ все точки $ x_n $ лежат в шаре $ \overline{B(x_N, \varepsilon_N)} $.
+		Однако, $ \overline{B(x_n, \varepsilon_n)} \cap Z_N = \varnothing $ для $ n \geqslant N $.
+		Тогда
+		$$ \bigcap\limits_{i = 1}^{+\infty} \overline{B(x_n ,\varepsilon_n)} 
+		= \bigcap\limits_{i = 1}^{+\infty} \overline{B(x_n ,\varepsilon_n)}
+		\cap \bigcup\limits_{i = 1}^{+\infty} Z_i
+		= \bigcup\limits_{i = 1}^{+\infty} \left(Z_i \cap \bigcap\limits_{i = 1}^{+\infty} \overline{B(x_n ,\varepsilon_n)} \right) = \varnothing $$
+		и последовательность не имеет предела в $ X $. Следовательно, $ X $ не полно.
+ 	\end{proof}
+	
+	\subsection{Сепарабельность метрических пространств}
+	
+	В разделе, посвящённом топологическим пространствам, мы доказали, что наличие счётной базы у топологического пространства
+	влечёт его сепарабельность, а также привели пример, когда это не так.
+	Для метрических пространств обратная импликация уже верна, как утверждает
+	
+	\begin{theorem} \label{sep <=> second count}
+		Сепарабельное метрическое пространство удовлетворяется второй аксиоме счётности.
+	\end{theorem}
+	
+	\begin{proof}
+		Пусть $ (X, d) $ --- метрическое пространство и счётное подмножество $ A = \{a_n\}_{n \in \mathbb{N}} $
+		всюду плотно в $ X $. Рассмотрим счётное множество шаров $ B(a_n, \tfrac{1}{m}) $
+		для $ n, m \in \mathbb{N} $. Докажем, что они образую базу топологии, индуцированной метрикой.
+		
+		Пусть $ U \subset X $ --- непустое открытое подмножество. Возьмём точку $ x \in U $. 
+		Так как $ U $ открыто, то существует $ m_x $ такое, что $ B(x, \tfrac{1}{m_x}) \subset U $.
+		Множество $ B(x, \tfrac{1}{2m_x}) $ открыто и непусто, поэтому пересекается с $ A $.
+		Пусть $ a_{n_x} \in A \cap B(x, \tfrac{1}{2m}) $. 
+		Тогда $$ x \in B(a_{n_x}, \tfrac{1}{2m_x}) \subset B(x, \tfrac{1}{m_x}) \subset U. $$
+		Отсюда $$ U = \bigcup\limits_{x \in U} B(a_{n_x}, \tfrac{1}{2m_x}) $$
+		и шары $ B(a_n, \tfrac{1}{m}) $ образуют базу топологии.
+	\end{proof}
+	
+	\begin{corollary}
+		Подпространство сепарабельного метрического пространства сепарабельно.
+	\end{corollary}
+	
+	\begin{proof}
+		Если метрическое пространство сепарабельно, его топология обладает счётной базой.
+		Тогда индуцированная топология на подпространстве также обладает счётной базой
+		и поэтому оно сепарабельно.
+	\end{proof}
+	
+	Докажем ещё несколько критерием сепарабельности и несепарабельности.
+	Особенность следующего критерия состоит в том, что при его доказательстве мы будем использовать лемму Цорна.
+	
+	Пусть $ (X, d) $ --- метрическое пространство.
+	Будем говорить, что подмножество $ A \subset X $ является \defin{$ \varepsilon $-разреженным}{eps-sparse} (это не общепринятый термин, но он поможет нам сократить запись некоторых доказательств) для $  \varepsilon > 0 $,
+	если для любых двух точек $ a, b \in A $ расстояние между ними велико: $ d(a, b) \geqslant \varepsilon $.
+	Если подмножество является $ \varepsilon $-разреженным для некоторого $ \varepsilon > 0 $, то мы будем говорить,
+	что оно \defin{разрежено}{sparse}.
+	
+	
+	\begin{theorem}
+		Метрическое пространство сепарабельно тогда и только тогда, когда в нём не существует несчётного разреженного подмножества.
+	\end{theorem}
+	
+	\begin{proof}
+		Предположим, что такое подмножество существует, но пространство сепарабельно. 
+		Обозначим его через $ A $ и будем считать, что оно $ \varepsilon $-разрежено.
+		Тогда шары $ B(a, \tfrac{\varepsilon}{2}) $ для $ a \in A $ попарно не пересекаются.
+		Пусть $ U $ --- счётное всюду плотное подмножество. 
+		Так как семейство шаров $ \{B(a, \tfrac{\varepsilon}{2})\}_{a \in A} $ несчётно,
+		то $ U $ не может пересекаться со всеми шарами. Действительно, 
+		точки пересечения с разными шарами не могут совпадать
+		и тогда уже множество точек пересечения с шарами будет несчётно.
+		Противоречие показывает, что такое невозможно.
+		
+		Пусть теперь пространство несепарабельно. Рассмотрим множество $ \mathcal{A}_{n} $ 
+		всех $ \tfrac{1}{n} $-разреженных подмножеств. Они не пусты, так как содержат все одноточечные подмножества.
+		Объединения всякой цепочки $ \varepsilon $-разреженных подмножеств является $ \varepsilon $-разреженным подмножеством.
+		Тогда по лемме Цорна каждое из множеств $ \mathcal{A}_{n} $ обладает максимальным элементом.
+		Предположим, что все максимальные элементы во всех $ \mathcal{A}_{n} $ не более, чем счётны.
+		Для каждого $ n $ выберем один из них $ A_n $ и положим $ A = \bigcup\limits_{i = 1}^{n} A_n $.
+		Проверим, что $ A $ всюду плотно. Действительно, рассмотрим шар $ B(x, \varepsilon) $ для некоторых $ x $
+		и $ \varepsilon > 0 $. Пусть $ \varepsilon > \tfrac{1}{n} $.
+		Так как $ A_n $ максимально, то шар $ B(x, \tfrac{1}{n}) $ содержит одну из его точек.
+		Следовательно, $ B(x, \varepsilon) \supset B(x, \tfrac{1}{n}) $ пересекается с $ A $.
+		Множество $ A $ счётно, поэтому пространство сепарабельно, что противоречит исходному предположению.
+	\end{proof}
+	
+	
+	\TODO{Доказать эквивалентное условие для сепарабельности в терминах сепарабельности ограниченных подмножеств}
+	
+	\subsection{Принцип сжимающих отображений}
+	
+	Докажем ещё один факт о полных метрических пространствах, широко используемы в разных областях математики
+	(анализе, классических дифференциальных уравнениям и т.д.).
+	
+	\begin{theorem}[Принцип сжимающих отображений]
+		Пусть $ X $ --- полное метрическое пространство и $ F \colon X \to X $ --- сжимающее отображение.
+		Тогда $ F $ обладает единственной неподвижной точкой $ x \in X $:
+		$$ F(x) = x. $$
+	\end{theorem}
+	
+	\begin{proof}
+		Напомним, что отображение $ F $ называется сжимающим, если существует константа $ 0 \leqslant C < 1 $ такая, что
+		для любых $ x, y \in X $ выполнено неравенство
+		$$ d(F(x), F(y)) < C \cdot d(x, y). $$
+		
+		Возьмём произвольную точку $ x_0 $ и рассмотрим последовательность $ (x_n) $,
+		где $ x_{n + 1} = F(x_n) $.	Пусть $ s = d(x_0, x_1) $. Тогда для $ m > n $ имеем
+ 		$$ d(F(x_n), F(x_m)) \leqslant \sum\limits_{k = n}^{m - 1} d(F(x_k), F(x_{k + 1}))
+ 		\leqslant \sum\limits_{k = n}^{m - 1} C^k \cdot s \leqslant C^k \cdot \tfrac{s}{1 - C}. $$
+ 		Так как $ C < 1 $, то число в правой части стремится к 0 с ростом $ n $.
+ 		Следовательно, последовательность $ (x_n)_{n = 0} $ фундаментальна и обладает пределом $ x $.
+ 		
+ 		Так как $ F $ непрерывно, то оно переводит сходящуюся последовательность в сходящуюся и её предел в предел
+ 		последовательности образов. Тогда $ F $ переводит предел последовательности $ (x_n)_{n = 0} $
+ 		в предел последовательности $ (x_n)_{n = 1} $, то есть $ x $ в $ x $.
+ 		
+ 		Предположим, что $ y $ --- неподвижная точка.
+ 		Тогда
+ 		$$ d(x, y) = d(F(x), F(y)) \leqslant C \cdot d(x, y), $$
+ 		где $ 0 \leqslant C < 1 $. Так как $ d(x, y) $ неотрицательно, то $ d(x, y) = 0 $ и $ y = x $.
+ 		Таким образом, неподвижная точка единственна.
+	\end{proof}
+	
+	\TODO{Определить эквивалентность метрик и привести пример, когда неэквивалентные метрики задают одну и ту же топологию}
+	
+	\subsection{Компактность метрических пространств и их подмножеств}
+	
+	\begin{proposition} \label{comp + inf subset => conv seq}
+		Пусть $ K \subset X $ --- компактное подмножество в метрическом пространстве $ X $
+		и пусть $ M \subset K $ --- бесконечное подмножество.
+		Тогда существует сходящаяся последовательность элементов $ M $.
+	\end{proposition}
+	
+	\begin{proof}
+		Рассмотрим замыкание $ \overline{M} $. Пусть $ N \subset M $ --- подмножество изолированных точек $ M $.
+		
+		Невозможно равенство $ N = M = \overline{M} $. 
+		Действительно, $ \overline{M} $ есть замкнутое подмножество компакта, 
+		поэтому само компактно.
+		Так как все точки $ M $ изолированы, то $ M $ покрывается набором шаров $ B(m, \varepsilon) $
+		для $ m \in M $ таких, что $ B(m, \varepsilon) \cap M = \{m\} $.
+		Так как из такого покрытия можно выбрать конечное подпокрытие $ M $,
+		а каждая точка содержится ровно в одном шаре, то всего точек конечное число.
+		Это противоречит бесконечности $ M $, данной по условию.
+		
+		Поэтому существует точка $ m \in \overline{M} \setminus N $.
+		Для всякого $ n $ найдётся такая точка $ m_n \in M $, что $ m_n \in M \cap B(m, \tfrac{1}{n}) $,
+		причём можно считать, что все эти точки различны 
+		(можно всегда искать очередную точку в шаре $ B(m, \varepsilon) $,
+		где $ \varepsilon = d(m, m_n) $).
+		Тогда последовательность $ m_n $ сходится к $ m $.
+	\end{proof}
+	
+	\begin{corollary} \label{comp => seq comp}
+		Если метрическое пространство компактно, то оно секвенциально компактно.
+	\end{corollary}
+	
+	\begin{proof}
+		Требуется проверить, что из любой последовательности можно выделить сходящуюся подпоследовательность.
+		
+		Пусть $ (x_n) $ --- бесконечная последовательность элементов компактного метрического пространства $ X $.
+		Если в этой последовательности какой-то элемент встречается бесконечное число раз,
+		то подпоследовательность, состоящая из членов, равных этому элементу сходится к этому элементу.
+		В противном случае, множество элементов последовательности бесконечно, 
+		поэтому можно выбрать из них сходящуюся последовательность. 
+		Их этой последовательности выберем подпоследовательность так, чтобы номера её членов с исходной последовательности $ (x_n) $
+		возрастали. Тогда мы получим сходящуюся подпоследовательность исходной последовательности.
+	\end{proof}
+	
+	\begin{theorem}[Кантор]
+		Пусть $ f \colon X \to Y $ --- непрерывное отображение метрических пространств и $ X $ компактно.
+		Тогда $ f $ равномерно непрерывно.
+	\end{theorem}
+	
+	\begin{proof}
+		Фиксируем $ \varepsilon > 0 $.
+		Для каждой точки $ x \in X $ найдём шар $ B(x, \delta_x) $ такой, что $ f(B(x, \delta_x)) \subset B(f(x), \varepsilon) $
+		по непрерывности $ f $.
+		Шары $ B(x, \tfrac{\delta_x}{2}) $ покрывают $ X $. Так как $ X $ компактно, то можно выбрать из этого покрытия конечное 
+		подпокрытие $ B(x_i, \tfrac{\delta_{x_i}}{2}) $.
+		Положим $ \delta = \min\limits_{i = 1 \ldots n} \tfrac{\delta_i}{2} $.
+		Пусть теперь $ d(x, y) < \delta $ и $ x \in B(x_i, \tfrac{\delta_{x_i}}{2}) $.
+		Тогда
+		$$ d(y, x_i) \leqslant d(x, y) + d(x, x_i) < \delta + \tfrac{\delta_{x_i}}{2} < \delta_{x_i} $$
+		и $ y \in B(x_i, \delta_i) $.
+		Отсюда
+		$$ d(f(x), f(y)) \leqslant d(f(x), f(x_i)) + d(f(x_i), f(y)) < \varepsilon + \varepsilon = 2\varepsilon. $$
+	\end{proof}
+	
+	\begin{corollary}
+		Непрерывная функция на компакте со значениями в $ \mathbb{R} $ достигает наибольшего и наименьшего значений.
+	\end{corollary}
+	
+	\begin{proof}
+		
+	\end{proof}
+	
+	\begin{lemma} \label{seq com => complete}
+		Секвенциально компактно метрическое пространство полно.
+	\end{lemma}
+	
+	\begin{proof}
+		Пусть $ (x_n) $ --- фундаментальная последовательность в данном пространстве.
+		По секценциальной компактности в ней найдётся сходящаяся подпоследовательность.
+		Тогда и вся последовательность сходится к той же точке.
+	\end{proof}
+	
+	\subsection{Вполне ограниченные подмножества}
+	
+	Пусть $ (X, d) $ --- метрическое пространство и $ M $ --- его подмножество.
+	Подмножество $ S $ называется \defin{$ \varepsilon $-сетью}{eps-net} в $ M $, если
+	$$ M \subset \bigcup\limits_{s \in S} B(s, \varepsilon). $$
+	Множество $ M $ называется \defin{вполне ограниченным}{totally-bounded}, если для всякого $ \varepsilon > 0 $
+	существует конечная $ \varepsilon $-сеть в $ M $.
+	
+	\begin{proposition}
+		Подмножество вполне ограниченного множества вполне ограничено.
+	\end{proposition}
+	
+	\begin{proof}
+		Достаточно взять в точности те же $ \varepsilon $-сети для подмножества.
+	\end{proof}
+	
+	\begin{proposition} \label{totally bounded => bounded}
+		Вполне ограниченное подмножество ограничено.
+	\end{proposition}
+	
+	\begin{proof}
+		Достаточно показать, что конечное объединение шаров радиуса 1 ограничено.
+		Пусть $ Y = \bigcup\limits_{i = 1}^{n} B(s_i, 1) $.
+		Положим $ \delta = \max\limits_{i = 2\ldots n} d(s_1, s_i) $.
+		Тогда $ Y \subset B(s_1, \delta + 1) $.
+	\end{proof}
+	
+	Обратное, как мы увидим позже, НЕ всегда является верным.
+	
+	\begin{proposition}
+		В определении вполне ограниченности можно считать, что $ S $ содержится в $ M $.
+	\end{proposition}
+	
+	\begin{proof}
+		Пусть $ S $ является конечной $ \varepsilon $-сетью для $ M $.
+		Можно считать, что все шары радиуса $ \varepsilon $ с центрами в точках $ S $ пересекаются с $ M $,
+		иначе эти точки можно удалить из $ S $ сохранив условие $ \varepsilon $-сети.
+		Пусть $ m_s \in B(s, \varepsilon) \cap M $ --- некоторые точки.
+		Тогда $ B(s, \varepsilon) \subset B(m_s, 2\varepsilon) $ и
+		$$ M \subset \bigcup\limits_{s \in S} B(s, \varepsilon) \subset \bigcup\limits_{s \in S} B(m_s, 2\varepsilon). $$
+		
+		Так как $ \varepsilon $ было произвольным, то для вполне ограниченного $ M $ всегда можно построить конечную $ \varepsilon $-сеть
+		из элементов $ M $.
+	\end{proof}
+	
+	\begin{proposition} \label{closure of totally bounded is so}
+		Замыкание вполне ограниченного множества вполне ограничено.
+	\end{proposition}
+	
+	\begin{proof}
+		Пусть $ M $ вполне ограничено и $ S $ --- конечная $ \varepsilon $-сеть.
+		Тогда
+		$$ \overline{M} \subset \overline{\bigcup\limits_{s \in S} B(s, \varepsilon)} 
+		\subset \bigcup\limits_{s \in S} B[s, \varepsilon]
+		\subset \bigcup\limits_{s \in S} B(s, 2\varepsilon). $$
+		Таким образом, всякая $ \varepsilon $-сеть для $ M $ является $ 2\varepsilon $-сетью для $ \overline{M} $.
+		Из произвольности выбора $ \varepsilon $ следует вполне ограниченность $ \overline{M} $.
+	\end{proof}
+	
+	\begin{lemma} \label{sequentially compact => totally bounded}
+		Секвенциально компактное подмножество метрического пространства вполне ограничено.
+	\end{lemma}
+	
+	\begin{proof}
+		Обозначим рассматриваемое подмножество через $ M $.
+		Предположим, что оно не вполне ограничено. 
+		Тогда для некоторого $ \varepsilon $ не существует конечной $ \varepsilon $-сети в $ M $.
+		Построим последовательность элементов $ M $ следующим образом.
+		Сначала возьмём произвольную точку $ m_0 \in M $. 
+		Тогда $ M \setminus B(m_0, \varepsilon) \neq \varnothing $
+		и найдётся точка $ m_1 \in M \setminus B(m_0, \varepsilon) $.
+		Продолжим построение последовательности на каждом шаге выбирая точку $ m_k $ так, что
+		$$ m_k \in M \setminus \bigcup\limits_{i = 0}^{k - 1} B(m_i, \varepsilon). $$
+		
+		По предположению $ M $ секвенциально компактно, поэтому из последовательности $ (m_k) $
+		можно выбрать сходящуюся и, в частности, фундаментальную последовательность.
+		Поскольку $ d(m_k, m_n) \leqslant \varepsilon $ для всех $ m, n $, то это невозможно.
+	\end{proof}
+	
+	\begin{lemma} \label{cauchy subsequence in totally bounded}
+		Из всякой последовательности элементов вполне ограниченного метрического пространства можно выбрать фундаментальную.
+	\end{lemma}
+	
+	\begin{proof}
+		Пусть $ (x_n) $ --- последовательность в вполне ограниченном метрическом пространстве $ X $.
+		Пусть $ X = \bigcup\limits_{i = 0}^{k_m} B(z_{i, m}, \tfrac{1}{2^m}) $.
+		Тогда в одном из шаров $ B(z_{i_0, 0}, 1) $ содержится бесконечно много членов последовательности $ (x_n) $.
+		Пусть $ n_0 $ --- наименьший номер члена последовательности, лежащего в таком шаре.
+		Тоже самое можно сказать и про одно из пересечений шаров $ B(z_{i_0, 0}, 1) \cap B(z_{i_1, 1}, \tfrac{1}{2}) $.
+		Пусть $ n_1 > n_0 $ --- наименьший номер члена последовательности, лежащего в таком пересечении.
+		Продолжим строить последовательность номеров.
+		Тогда последовательность $ (x_{n_k}) $ является фундаментальной, так как все её члены, начиная с номера $ K $
+		будут лежать в шаре радиуса $ \tfrac{1}{2^K} $.
+	\end{proof}
+	
+	\begin{lemma} \label{totally bounded => separable}
+		Вполне ограниченное метрическое пространство сепарабельно.
+	\end{lemma}
+	
+	\begin{proof}
+		Пусть $ S_n $ --- конечная $ \tfrac{1}{n} $-сеть. Рассмотрим множество $ S = \bigcup\limits_{i = 1}^{n} S_i $.
+		Пусть $ x \in X $ и $ \varepsilon > 0 $. Найдётся $ N $ такое, что $ \varepsilon > \tfrac{1}{N} $.
+		Тогда шар $ B(x, \varepsilon) \supset B(x, \tfrac{1}{N}) $. При этому
+		$$ X = \bigcup\limits_{s \in S_N} B(s, \tfrac{1}{N}). $$
+		Тогда $ x \in B(s, \tfrac{1}{N}) $ для некоторого $ s \in S_N $, поэтому $ d(x, s) < \tfrac{1}{N} $
+		и $ s \in B(x, \tfrac{1}{N}) $. Таким образом, $ S $ пересекается с любым открытым шаром и, следовательно, всюду плотно.
+	\end{proof}
+	
+	\subsection{Критерий компактности}
+	
+	Используя весь полученный инструментарий, мы можем вывести критерий компактности метрического пространства
+	
+	\begin{theorem} \label{compactness criterion}
+		Для метрического пространства $ X $ следующие утверждения эквивалентны.
+		\begin{enumerate}
+			\item $ X $ компактно;
+			\item из всякого бесконечного подмножества $ X $ можно выделить сходящуюся подпоследовательность
+			\item $ X $ секвенциально компактно;
+			\item $ X $ полно и вполне ограничено.
+		\end{enumerate}
+	\end{theorem}
+	
+	\begin{proof}
+		Переход $ 1 \Rightarrow 2 $ был  установлен в лемме \ref{comp + inf subset => conv seq}.
+		
+		Импликация $ 1 \Rightarrow 3 $ (и фактически $ 2 \Rightarrow 3 $) доказана в лемме \ref{comp => seq comp}.
+		
+		Переход $ 3 \Rightarrow 4 $ следует из лемм \ref{seq com => complete} и \ref{sequentially compact => totally bounded}.
+		
+		Докажем, что $ 4 $ влечёт $ 1 $. Предположим, что $ X $ не компактно.
+		Поскольку $ X $ секвенциально компактно, то оно сепарабельно (лемма \ref{totally bounded => separable}) 
+		и обладает счётной базой (теорема \ref{sep <=> second count}). Тогда из всякого покрытия можно выбрать 
+		счётное подпокрытие (лемма \ref{Lindelof}). Поэтому, если $ X $ не компактно, то найдётся счётное покрытие $ \{U_i\} $
+		из которого нельзя выбрать конечное подпокрытие.
+		Тогда можно построить последовательность $ (x_n) $ такую, что
+		$$ x_n \notin \bigcup\limits_{i = 1}^{n} U_n. $$
+		Из неё можно выбрать фундаментальную подпоследовательность (лемма \ref{cauchy subsequence in totally bounded}),
+		которая сходится в $ X $, так как оно полно. Пусть $ x $ --- предел этой последовательности.
+		Тогда $ x \in U_n $ для некоторого $ n $. Но $ x_m \notin U_n $ для всех $ m > n $ по построению
+		и их предел не может лежать в $ U_n $. Противоречие показывает, что $ X $ должно быть компактным.
+	\end{proof}
+	
+	\subsection{Предкомпактные подмножества}
+	
+	Подмножество $ M \subset X $ в топологическом пространстве называется \defin{предпомпактным}{precompact},
+	если его замыкание $ \overline{M} $ компактно. Это условие равносильно тому, что найдётся компакт, содержащий $ M $,
+	так как замыкание любого множества в компакте снова компактно.
+	
+	Мы покажем, что предкомпактные множества в метрических могут быть хорошо описаны.
+	
+	\begin{theorem} \label{precompact <=> totally bounded}
+		В метрическом пространстве множество предкомпактное множество вполне ограничено.
+		В полном метрическом пространстве верно и обратное. В общем случае обратно не верно.
+	\end{theorem} 
+	
+	\begin{proof}
+		Пусть $ M $ предкомпактно. Тогда $ \overline{M} $ компактно и по критерию компактности (теорема \ref{compactness criterion})
+		вполне ограничено. Следовательно его подмножество $ M $ тоже вполне ограничено.
+		
+		Пусть $ M $ вполне ограничено.  
+		Замыкание $ \overline{M} $ в $ X $ полно, как замкнутое подмножество полного метрического пространства
+		(предложение \ref{closed in complete}). Замыкание вполне ограниченного подмножества вполне ограничено, 
+		поэтому по критерию компактности $ \overline{M} $ компактно.
+		
+		Пусть $ X $ не полно и вполне ограничено (например, открытый шар в конечномерном вещественном линейном пространстве).
+		Возьмём в качестве $ M $ всё $ X $. Тогда $ \overline{M} = M = X $ не компактно.
+	\end{proof}
+	
+	%\subsection{Топологические векторные пространства}
+	
+	%\TODO{Дать определение}
+	
+	%\TODO{Определить выпуклые функции}
+	
+	%\TODO{Определить }
+	
+	\subsection{Пространства измеримых функций}
+	
+	\TODO{Напомнить определения}
+	
+	\TODO{Доказать, что многочлены образуют всюду плотное подмножество}
+	
+	\subsubsection{Неравенства}
+	
+	\TODO{Неравенство Юнга}
+	
+	\begin{theorem}[Неравенство Юнга]
+		Пусть $ a, b \leqslant 0 $, $ p, q > 1 $ и $ \tfrac{1}{p} + \tfrac{1}{q} = 1 $.
+		Тогда справедливо неравенство
+		$$ ab \leqslant \tfrac{a^p}{p} + \tfrac{b^q}{q}. $$
+		Равенство достигается тогда и только тогда, когда $ b = a^{p - 1} $.
+	\end{theorem}
+	
+	\TODO{Неравенство Гёльдера}
+	
+	\begin{theorem}[Неравенство Гёльдера]
+		Пусть $ 1 < p < +\infty $ и $ \tfrac{1}{p} + \tfrac{1}{q} = 1 $.
+		Пусть $ (X, \Sigma, \mu) $ --- измеримое пространство с $ \sigma $-конечной мерой $ \mu $.
+		Пусть $ f, g $ --- измеримые функции и $ f^p, g^q $ интегрируемы по $ \mu $ на $ X $.
+		Тогда справедливо неравенство
+		$$ \int\limits_{X} |fg| d\mu
+		\leqslant \left(\int\limits_{X} |f|^p d\mu\right)^{\tfrac{1}{p}} + 
+		\left(\int\limits_{X} |g|^q d\mu\right)^{\tfrac{1}{q}}. $$ 
+	\end{theorem}
+	
+	\TODO{Неравенство Минковского}
+	
+	\begin{theorem}[Неравенство Минковского]
+		Пусть $ 1 \leqslant p < +\infty $.
+		Пусть $ (X, \Sigma, \mu) $ --- измеримое пространство с $ \sigma $-конечной мерой $ \mu $.
+		Пусть $ f, g $ --- измеримые функции и $ f^p, g^p $ интегрируемы по $ \mu $ на $ X $.
+		Тогда справедливо неравенство
+		$$ \left(\int\limits_{X} |f + g|^p d\mu\right)^{\tfrac{1}{p}}
+		\leqslant \left(\int\limits_{X} |f|^p d\mu\right)^{\tfrac{1}{p}} + 
+		\left(\int\limits_{X} |g|^p d\mu\right)^{\tfrac{1}{p}}. $$ 
+	\end{theorem}
+	
+	\section{Нормированные пространства}
+	
+	Пусть $ V $ --- векторное пространство над полем $ \mathbb{K} = \mathbb{R}, \mathbb{C} $.
+	Отображение $ \nrm{\cdot} \colon V \to \mathbb{R} $, удовлетворяющее аксиомам ниже, 
+	называется \defin{нормой}{norm} на векторном пространстве $ V $:
+	\begin{enumerate}
+		\item $ \forall x \in V \nrm{x} \geqslant 0  $;
+		\item $ \forall x \in V, \lambda \in \mathbb{K} \nrm{\lambda x} = |\lambda| \cdot \nrm{x} $;
+		\item $ \forall x, y \in V \nrm{x + y} \leqslant \nrm{x} + \nrm{y} $;
+		\item $ \forall x \in V \nrm{x} = 0 \Leftrightarrow x = 0 $.
+	\end{enumerate}
+	Пара $ (V, \nrm{\cdot}) $ называется \defin{нормированным пространством}{normed-space}.
+	Если это не вызывает разночтений, то нормированное пространство будет обозначаться также,
+	как подлежащее векторное пространство $ V $.
+	
+	\begin{proposition}
+		Функция $ d \colon V \times V \to \mathbb{R} $, заданная по правилу $$ d(x, y) = \nrm{x - y} $$
+		удовлетворяет аксиомам метрики и пара $ (V, d) $ является метрическим пространством.
+	\end{proposition}
+	
+	\begin{proof}
+		По построению $ d(x, y) = \nrm{x - y} \geqslant 0 $. Так же $ \nrm{x - y} = 0 $ тогда и только тогда,
+		когда $ x - y = 0 $, то есть $ X = y $.
+		Далее, $$ d(x, y) = \nrm{x - y} = |-1| \cdot \nrm{y - x} = \nrm{y - x} = d(y, x). $$
+		Чтобы проверить неравенство треугольника, подставим векторы $ x - y $ и $ y - z $ в третью аксиому нормы:
+		$$ d(x, y) + d(y, z) = \nrm{x - y} + \nrm{y - z} \geqslant \nrm{(x - y) + (y - z)} = \nrm{x - z} = d(x, z). $$
+	\end{proof}
+	
+	Как следствие этого предложения,
+	все результаты, доказанные о метрических пространствах, могут быть применены к нормированным пространствам.
+	
+	\TODO{Определить функционал Минковского и параметризовать нормы с помощью выпуклых окрестностей нуля}
+	
+	
+	
+	\TODO{Определить ограниченные операторы}
+	
+	\TODO{Определить эквивалентность норм}
+	
+	\TODO{Определить банаховы пространства}
+	
+	\subsection{Примеры нормированных и банаховых пространств}
+	
+	Обозначим через $ l_p $ для $ 1 \leqslant p < +\infty $ пространство последовательностей $ x = (x_n) $
+	вещественных чисел,
+	для которых конечная сумма ряда
+	$$ \sum\limits_{i = 1}^{+\infty} |x_n|^p $$
+	с нормой 
+	$$ \nrm{x} = \left(\sum\limits_{i = 1}^{+\infty} |x_n|^p\right)^{\tfrac{1}{p}}. $$
+	Неравенство треугольника для такой нормы следует из теоремы Минковского
+	(пространство $ l_p $ есть $ L_p(\mathbb{N}, 2^\mathbb{N}, |\cdot|) $, где мера есть мощность множества $ |\cdot| $).
+	
+	
+	
+	\TODO{Примести важные и классические примеры банаховым пространств}
+	
+	\TODO{Показать, какие из пространств в примерах сепарабельны, а какие -- нет}
+	
+	\subsection{Критерии предкомпактности}
+	
+	Докажем несколько критериев предкомпактности в банаховых пространствах.
+	Напомним, что в полных метрических пространствах (и, следовательно, в банаховых)
+	понятия предкомпактности и вполне ограниченности совпадают (см. теорему \ref{precompact <=> totally bounded}).
+	
+	\begin{theorem}
+		Подмножество $ M \subset l_p $ предкомпактно тогда и только тогда, когда
+		\begin{enumerate}
+			\item $ M $ ограничено в $ l_p $;
+			\item (суммы <<хвостов>> равномерно стремятся к 0) 
+			для всякого $ \varepsilon > 0 $ найдётся такое $ n $, что для всех $ x \in M $ 
+			$$ \sum\limits_{i = n}^{+\infty} |x_i|^p < \varepsilon. $$
+		\end{enumerate}
+	\end{theorem}
+	
+	\begin{proof}
+		Мы уже доказывали, что вполне ограниченное подмножество ограничено (предложение \ref{totally bounded => bounded}).
+		Фиксируем $ \varepsilon > 0 $ и построим $ \tfrac{\varepsilon}{2} $-сеть $ S $.
+		Для всякого $ x \in M $ найдётся $ s_x \in S $ такое, что
+		$$ \left(\sum\limits_{i = 1}^{+\infty} |x_i - s_{x, i}|^p\right)^{\tfrac{1}{p}} < \tfrac{\varepsilon}{2} $$ 
+		Также найдётся $ N $ такое, что для всех $ s \in S $ выполнено 
+		$$ \left(\sum\limits_{i = N}^{+\infty} |s_i|^p\right)^{\tfrac{1}{p}} < \tfrac{\varepsilon}{2}. $$
+		Отсюда
+		$$ \left(\sum\limits_{i = N}^{+\infty} |x_i|^p\right)^{\tfrac{1}{p}}
+		\leqslant \left(\sum\limits_{i = N}^{+\infty} |x_i - s_{x, i}|^p\right)^{\tfrac{1}{p}} +
+		 \left(\sum\limits_{i = N}^{+\infty} |s_{x, i}|^p\right)^{\tfrac{1}{p}} < \tfrac{\varepsilon}{2} + \tfrac{\varepsilon}{2} 
+		 = \varepsilon. $$
+	\end{proof}
+	
+	\subsection{что-то}
+	
+	\TODO{Доказать функториальность пополнения нормированного пространства}
+	
+	\begin{theorem}
+		Пусть $ U \subset X $ --- всюду плотное подпространство в нормированном пространстве $ X $ над полем $ \mathbb{R} (\mathbb{C}) $.
+		Тогда всякая непрерывная функция $ f \colon U \to \mathbb{R} (\mathbb{C}) $ может быть единственным образом продолжена
+		на $ X $.
+	\end{theorem}
+	
+	\begin{proof}
+		Пусть $ x \in X $ --- некоторая точка и $ (u_n) $ --- сходящаяся к нему последовательность элементов $ U $.
+		Положим
+	\end{proof}
+	
+	
+	\section{Теорема Хана-Банаха}
+	
+	Пусть $ X $ --- вещественное нормированное пространство.
+	Функция $ \rho \colon X \to \mathbb{R} $ называется \defin{выпуклой}{convex}, если она удовлетворяет свойствам
+	
+	\begin{theorem}
+		Пусть $ X $ --- векторное пространство над $ \mathbb{R} $, $ Y \subset X $ --- подпространство.
+		Пусть на $ X $ задана выпуклая функция $ \rho $
+	\end{theorem}
+	
+	\begin{proof}
+		
+	\end{proof}
+	
+	\TODO{Ввести теорему Хана-Банаха в категориях векторных пространств, пространств с выпуклой функцией,
+		и т.п.}
+	
+	
+	
+	
+	\section{Гильбертовы пространства}
+	
+	\TODO{Дать определение}
+	
+	\TODO{Определить ортонормированные базисы в гильбертовых пространствах}
+	
+	
+	
+	
+	
+	
+	
+	\section{}
+	
+	\section{Указатель терминов}
+	
+	d
+	
+	\section{Указатель теорем}
+	
+	d
+	
+	\begin{thebibliography}{2}
+		
+		\bibitem{KolmogorovFomin} Колмогоров~А.~Н., Фомин~С.~В. {\it Элементы теории функций и функционального анализа}, Физматлит, 2004, 572с.
+		
+		\bibitem{DiyachenoUliyanov} Дьяченко~М.~И., Ульянов~П.~Л. {\it Мера и интеграл}, Факториал, 1998, 160с.
+	
+		\bibitem{Borovkov} Боровков~А.~А. {\it Теория вероятностей}, Физматлит, 1986, 432с.
+	
+	\end{thebibliography}
+	
+	
+\end{document}
+
