@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.4.29)  15 JAN 2026 09:18
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.4.29)  15 JAN 2026 18:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1179,26 +1179,26 @@ File: t2acmr.fd 2001/08/11 v1.0a Computer Modern Cyrillic font definitions
 )<<t2a.cmap>>)
 \openout1 = `functional_analysis.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 216.
-LaTeX Font Info:    ... okay on input line 216.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 216.
-LaTeX Font Info:    ... okay on input line 216.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 216.
-LaTeX Font Info:    ... okay on input line 216.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 216.
-LaTeX Font Info:    ... okay on input line 216.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 216.
-LaTeX Font Info:    ... okay on input line 216.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 216.
-LaTeX Font Info:    ... okay on input line 216.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 216.
-LaTeX Font Info:    ... okay on input line 216.
-LaTeX Font Info:    Checking defaults for T2A/cmr/m/n on input line 216.
-LaTeX Font Info:    ... okay on input line 216.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 216.
-LaTeX Font Info:    ... okay on input line 216.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 216.
-LaTeX Font Info:    ... okay on input line 216.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 219.
+LaTeX Font Info:    ... okay on input line 219.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 219.
+LaTeX Font Info:    ... okay on input line 219.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 219.
+LaTeX Font Info:    ... okay on input line 219.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 219.
+LaTeX Font Info:    ... okay on input line 219.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 219.
+LaTeX Font Info:    ... okay on input line 219.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 219.
+LaTeX Font Info:    ... okay on input line 219.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 219.
+LaTeX Font Info:    ... okay on input line 219.
+LaTeX Font Info:    Checking defaults for T2A/cmr/m/n on input line 219.
+LaTeX Font Info:    ... okay on input line 219.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 219.
+LaTeX Font Info:    ... okay on input line 219.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 219.
+LaTeX Font Info:    ... okay on input line 219.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1260,33 +1260,33 @@ Package pgfplots notification 'compat/show suggested version=true': you might b
 enefit from \pgfplotsset{compat=1.18} (current compat level: 1.9).
 
 <<ot1.cmap>><<oml.cmap>><<oms.cmap>><<omx.cmap>>
-LaTeX Font Info:    Trying to load font information for U+msa on input line 216
+LaTeX Font Info:    Trying to load font information for U+msa on input line 219
 .
 
 (/home/konstantin/.miktex/texmfs/install/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 216
+LaTeX Font Info:    Trying to load font information for U+msb on input line 219
 .
 
 (/home/konstantin/.miktex/texmfs/install/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Trying to load font information for U+lasy on input line 21
-6.
+9.
 
 (/home/konstantin/.miktex/texmfs/install/tex/latex/base/ulasy.fd
 File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
 )
 LaTeX Font Info:    Trying to load font information for U+wasy on input line 21
-6.
+9.
 
 (/home/konstantin/.miktex/texmfs/install/tex/latex/wasysym/uwasy.fd
 File: uwasy.fd 2020/01/19 v2.4 Wasy-2 symbol font definitions
 )
-Package xypdf Info: Line width: 0.47998pt on input line 216.
-LaTeX Info: Redefining \th on input line 216.
-Package hyperref Info: Link coloring ON on input line 216.
+Package xypdf Info: Line width: 0.47998pt on input line 219.
+LaTeX Info: Redefining \th on input line 219.
+Package hyperref Info: Link coloring ON on input line 219.
 
 (functional_analysis.out) (functional_analysis.out)
 \@outlinefile=\write5
@@ -1323,16 +1323,16 @@ Package hyperref Info: Link coloring ON on input line 216.
 [11]
 
 [12]
-Overfull \hbox (39.41652pt too wide) in paragraph at lines 801--803
-\T2A/cmr/m/n/12 ях)\T2A/cmr/bx/n/12 . []\T2A/cmr/m/it/12 Пусть $\OMS/cmsy/m/n/1
-2 T[]$ \T2A/cmr/m/it/12 и $\OMS/cmsy/m/n/12 T[]$ \T2A/cmr/m/it/12 --- ин-ду-ци-
-ро-ван-ные то-по-ло-гии на мет-ри-че-ских пространствах$\OT1/cmr/m/n/12 (\OML/c
-mm/m/it/12 X; d[]\OT1/cmr/m/n/12 )$
+
+[13]
+Overfull \hbox (39.41652pt too wide) in paragraph at lines 816--818
+\T2A/cmr/m/n/12 ях[])\T2A/cmr/bx/n/12 . []\T2A/cmr/m/it/12 Пусть $\OMS/cmsy/m/n
+/12 T[]$ \T2A/cmr/m/it/12 и $\OMS/cmsy/m/n/12 T[]$ \T2A/cmr/m/it/12 --- ин-ду-ц
+и-ро-ван-ные то-по-ло-гии на мет-ри-че-ских пространствах$\OT1/cmr/m/n/12 (\OML
+/cmm/m/it/12 X; d[]\OT1/cmr/m/n/12 )$
  []
 
 
-
-[13]
 
 [14]
 
@@ -1343,7 +1343,7 @@ mm/m/it/12 X; d[]\OT1/cmr/m/n/12 )$
 [17]
 
 [18]
-Overfull \hbox (17.40259pt too wide) in paragraph at lines 1083--1086
+Overfull \hbox (17.40259pt too wide) in paragraph at lines 1098--1101
 \T2A/cmr/m/n/12 Теперь про-ве-рим, что класс $\OT1/cmr/m/n/12 [(\OML/cmm/m/it/1
 2 y[]\OT1/cmr/m/n/12 )]$ \T2A/cmr/m/n/12 яв-ля-ет-ся пре-де-лом по-сле-до-ва-те
 ль-но-сти $\OT1/cmr/m/n/12 ([(\OML/cmm/m/it/12 x[]\OT1/cmr/m/n/12 )])[]$\T2A/cm
@@ -1353,7 +1353,7 @@ r/m/n/12 .
 
 
 [19]
-Overfull \hbox (8.49953pt too wide) detected at line 1150
+Overfull \hbox (8.49953pt too wide) detected at line 1165
 []\OT1/cmr/m/n/12 ([(\OML/cmm/m/it/12 f\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x[]\OT
 1/cmr/m/n/12 ))]\OML/cmm/m/it/12 ; \OT1/cmr/m/n/12 [(\OML/cmm/m/it/12 f\OT1/cmr
 /m/n/12 (\OML/cmm/m/it/12 y[]\OT1/cmr/m/n/12 ))]) = [] \OML/cmm/m/it/12 d[]\OT1
@@ -1369,7 +1369,7 @@ cmr/m/n/12 [(\OML/cmm/m/it/12 y[]\OT1/cmr/m/n/12 )])\OML/cmm/m/it/12 :
 [20]
 
 [21]
-Overfull \hbox (4.39893pt too wide) in paragraph at lines 1233--1242
+Overfull \hbox (4.39893pt too wide) in paragraph at lines 1248--1257
 []\T2A/cmr/m/n/12 Пусть $\OML/cmm/m/it/12 X \OT1/cmr/m/n/12 = [] \OML/cmm/m/it/
 12 Z[]$\T2A/cmr/m/n/12 , где $\OML/cmm/m/it/12 Z[]$ \T2A/cmr/m/n/12 ни-где не п
 лот-но. Вы-бе-рем про-из-воль-ный шар $\OML/cmm/m/it/12 B\OT1/cmr/m/n/12 (\OML/
@@ -1387,7 +1387,7 @@ cmm/m/it/12 x[]; "[]\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^Z
 [25]
 
 [26]
-Overfull \hbox (2.3452pt too wide) in paragraph at lines 1506--1507
+Overfull \hbox (2.3452pt too wide) in paragraph at lines 1521--1522
 [][]\T2A/cmr/bx/n/12 Лемма 1.33. []\T2A/cmr/m/it/12 Се-квен-ци-аль-но ком-пакт-
 ное под-мно-же-ство мет-ри-че-ско-го про-стран-
  []
@@ -1400,26 +1400,116 @@ Overfull \hbox (2.3452pt too wide) in paragraph at lines 1506--1507
 
 [29]
 
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1643.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1643.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1643.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `subscript' on input line 1643.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 1643.
+
+
+
 [30]
 
 [31]
 
 [32]
 
-[33] (functional_analysis.aux)
+[33]
+
+[34]
+Overfull \hbox (10.10493pt too wide) detected at line 1864
+\OMS/cmsy/m/n/12 j\OML/cmm/m/it/12 f\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x\OT1/cmr
+/m/n/12 ) \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 f\OT1/cmr/m/n/12 (\OML/cmm/m/it
+/12 y\OT1/cmr/m/n/12 )\OMS/cmsy/m/n/12 j \OML/cmm/m/it/12 < \OMS/cmsy/m/n/12 j\
+OML/cmm/m/it/12 f\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x\OT1/cmr/m/n/12 ) \OMS/cmsy
+/m/n/12 ^^@ \OML/cmm/m/it/12 s[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x\OT1/cmr/m/n
+/12 )\OMS/cmsy/m/n/12 j \OT1/cmr/m/n/12 + \OMS/cmsy/m/n/12 j\OML/cmm/m/it/12 s[
+]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 x\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^@ \OML
+/cmm/m/it/12 s[]\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 y\OT1/cmr/m/n/12 )\OMS/cmsy/m
+/n/12 j \OT1/cmr/m/n/12 + \OMS/cmsy/m/n/12 j\OML/cmm/m/it/12 s[]\OT1/cmr/m/n/12
+ (\OML/cmm/m/it/12 y\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 f\O
+T1/cmr/m/n/12 (\OML/cmm/m/it/12 y\OT1/cmr/m/n/12 )\OMS/cmsy/m/n/12 j \OML/cmm/m
+/it/12 < \OMS/cmsy/m/n/12 j\OML/cmm/m/it/12 s\OT1/cmr/m/n/12 (\OML/cmm/m/it/12 
+x\OT1/cmr/m/n/12 ) \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 s\OT1/cmr/m/n/12 (\OML
+/cmm/m/it/12 y\OT1/cmr/m/n/12 )\OMS/cmsy/m/n/12 j \OT1/cmr/m/n/12 + 2\OMS/cmsy/
+m/n/12 k\OML/cmm/m/it/12 f \OMS/cmsy/m/n/12 ^^@ \OML/cmm/m/it/12 s[]\OMS/cmsy/m
+/n/12 k \OML/cmm/m/it/12 < \OT1/cmr/m/n/12 2\OML/cmm/m/it/12 ":
+ []
+
+
+
+[35]
+
+[36]
+
+[37]
+
+[38]
+
+[39]
+
+[40]
+pdfTeX warning (ext4): destination with the same identifier (name{convex-real})
+ has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.2131 ...СЏ \defin{РІС‹РїСѓРєР»РѕР№}{convex-real}
+                                                  , РµСЃР»Рё РѕРЅР° СѓРґРѕРІ...
+
+
+[41]
+
+LaTeX Warning: Command \CYRS invalid in math mode on input line 2154.
+
+Missing character: There is no С in font cmr12!
+
+
+[42]
+
+LaTeX Warning: Reference `' on page 43 undefined on input line 2214.
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{closed}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.2217 ...‚СЃСЏ \defin{Р·Р°РјРєРЅСѓС‚РѕР№}{closed}
+                                                   РІ Р±Р°РЅР°С…РѕРІРѕРј (!)...
+
+
+[43]
+
+[44] (functional_analysis.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 1
 L3 programming layer <2024-12-09>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `functional_analysis.out' has not changed.
-(rerunfilecheck)             Checksum: EC221C7B4B722BCA6C0992135C568914;10326.
+(rerunfilecheck)             Checksum: 8FE8AF65C4E6FB710450C9879283D24E;12794.
  ) 
 Here is how much of TeX's memory you used:
- 37131 strings out of 473566
- 830940 string characters out of 5718235
- 1348492 words of memory out of 5000000
- 59439 multiletter control sequences out of 15000+600000
- 577556 words of font info for 96 fonts, out of 8000000 for 9000
+ 37202 strings out of 473566
+ 831873 string characters out of 5718235
+ 1349451 words of memory out of 5000000
+ 59461 multiletter control sequences out of 15000+600000
+ 578481 words of font info for 99 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,15n,107p,1412b,1109s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/konstantin/.miktex/texmfs/data/fonts/pk/ljfour/lh/lh-t2a/dpi600/lati1
@@ -1433,21 +1523,22 @@ pk/ljfour/lh/lh-t2a/dpi600/larm1440.pk> </home/konstantin/.miktex/texmfs/data/f
 onts/pk/ljfour/lh/lh-t2a/dpi600/larm2074.pk></home/konstantin/.miktex/texmfs/in
 stall/fonts/type1/public/amsfonts/cm/cmbx12.pfb></home/konstantin/.miktex/texmf
 s/install/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/konstantin/.miktex/t
-exmfs/install/fonts/type1/public/amsfonts/cm/cmmi12.pfb></home/konstantin/.mikt
-ex/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi6.pfb></home/konstantin/.m
-iktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/konstantin
-/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmr12.pfb></home/konstan
-tin/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmr6.pfb></home/konst
-antin/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/kon
-stantin/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home
-/konstantin/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy6.pfb></h
-ome/konstantin/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-</home/konstantin/.miktex/texmfs/install/fonts/type1/public/amsfonts/symbols/ms
-am10.pfb></home/konstantin/.miktex/texmfs/install/fonts/type1/public/amsfonts/s
-ymbols/msbm10.pfb>
-Output written on functional_analysis.pdf (33 pages, 451533 bytes).
+exmfs/install/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/konstantin/.mikt
+ex/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi12.pfb></home/konstantin/.
+miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi6.pfb></home/konstanti
+n/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/konsta
+ntin/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmr12.pfb></home/kon
+stantin/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmr6.pfb></home/k
+onstantin/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmr8.pfb></home
+/konstantin/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy10.pfb></
+home/konstantin/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy6.pfb
+></home/konstantin/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm/cmsy8.
+pfb></home/konstantin/.miktex/texmfs/install/fonts/type1/public/amsfonts/symbol
+s/msam10.pfb></home/konstantin/.miktex/texmfs/install/fonts/type1/public/amsfon
+ts/symbols/msbm10.pfb>
+Output written on functional_analysis.pdf (44 pages, 517964 bytes).
 PDF statistics:
- 1000 PDF objects out of 1000 (max. 8388607)
- 228 named destinations out of 1000 (max. 500000)
- 353 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1125 PDF objects out of 1200 (max. 8388607)
+ 272 named destinations out of 1000 (max. 500000)
+ 401 words of extra memory for PDF output out of 10000 (max. 10000000)
 
